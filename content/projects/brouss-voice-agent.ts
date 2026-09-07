@@ -9,12 +9,32 @@ export const broussVoiceAgent = {
   status: "implemented-final-validation-pending",
   statusLabel: "Client Implementation",
   summary:
-    "A bilingual after-hours AI voice agent for Brouss Elevators that classifies inbound calls, routes entrapment and emergency requests safely, handles informational and follow-up requests without ghost tickets, and hands validated outcomes into GoHighLevel post-call automation.",
+    "After-hours AI voice agent that classifies calls, escalates life-safety requests, handles follow-ups, and passes structured outcomes into GHL.",
   metaDescription:
     "Brouss AI Voice Agent case study covering Synthflow, GPT-4.1, ElevenLabs Multilingual v2, follow-up case lookup, GoHighLevel post-call automation, and structured after-hours support routing.",
   businessValue:
-    "The agent gives Brouss a dependable after-hours front line: life-safety calls are escalated immediately, informational callers do not create unnecessary work, and service outcomes arrive in operations with structured context instead of vague voicemail.",
-  role: "Voice AI and automation engineer responsible for Synthflow flow design, GPT and voice-setting calibration, follow-up case-lookup logic, GoHighLevel post-call automation mapping, and QA hardening across repeated revisions.",
+    "Gives Brouss a dependable after-hours front line with immediate emergency escalation and cleaner post-call context for operations.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "After-hours calls to structured service outcomes",
+    },
+    {
+      label: "Built",
+      value: "Call classification, safety routing, lookup logic, and GHL handoff",
+    },
+    {
+      label: "Role",
+      value: "Synthflow design, voice tuning, post-call mapping, and QA",
+    },
+    {
+      label: "Stack",
+      value: "Synthflow, ElevenLabs, Twilio, GoHighLevel",
+    },
+  ],
+  role: "Synthflow flow design, voice settings, follow-up lookup logic, GHL post-call mapping, and QA hardening.",
   challenge: [
     "After-hours callers needed one number that could separate entrapment, emergency service, follow-up, informational, and commercial requests without sounding robotic or confused.",
     "A voice agent that treats every inquiry like a service ticket creates ghost work, so informational callers needed a direct answer path with no case creation.",

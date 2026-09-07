@@ -118,6 +118,8 @@ export interface PortfolioProject {
   repoLabel?: string;
   businessValue: string;
   snapshot?: readonly ProjectSnapshotItem[];
+  hideSolutionSection?: boolean;
+  hideDecisionsSection?: boolean;
   challenge: string[];
   role: string;
   responsibilities: string[];

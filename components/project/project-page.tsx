@@ -27,13 +27,15 @@ export function ProjectPage({
     (asset) => Boolean(asset.src || asset.embedUrl || asset.externalUrl || asset.trace || asset.code),
   );
   const hasSnapshot = Boolean(project.snapshot?.length);
+  const showSolutionSection = !project.hideSolutionSection;
+  const showDecisionsSection = !project.hideDecisionsSection;
 
   const tocItems = [
     { id: "overview", label: "Overview" },
     { id: "challenge", label: "Challenge & role" },
-    { id: "solution", label: "Solution & architecture" },
+    ...(showSolutionSection ? [{ id: "solution", label: "Solution & architecture" }] : []),
     { id: "workflow", label: "Workflow" },
-    { id: "decisions", label: "Decisions" },
+    ...(showDecisionsSection ? [{ id: "decisions", label: "Decisions" }] : []),
     { id: "rigor", label: "Engineering rigor" },
     {
       id: "evidence",
@@ -103,25 +105,29 @@ export function ProjectPage({
               </div>
             </Spread>
 
-            <Spread id="solution" eyebrow="Technical solution" title="How the system responds">
-              <div className="space-y-10">
-                <BulletList items={project.solution} />
-                <div>
-                  <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-subtle">
-                    System architecture
-                  </p>
-                  <ArchitectureFlow nodes={project.architecture} />
+            {showSolutionSection && (
+              <Spread id="solution" eyebrow="Technical solution" title="How the system responds">
+                <div className="space-y-10">
+                  <BulletList items={project.solution} />
+                  <div>
+                    <p className="mb-5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-subtle">
+                      System architecture
+                    </p>
+                    <ArchitectureFlow nodes={project.architecture} />
+                  </div>
                 </div>
-              </div>
-            </Spread>
+              </Spread>
+            )}
 
             <Spread id="workflow" eyebrow="Core workflow" title="Operational sequence">
               <WorkflowTimeline steps={project.workflow} />
             </Spread>
 
-            <Spread id="decisions" eyebrow="Engineering decisions" title="Tradeoffs and rationale">
-              <EngineeringDecisions decisions={project.decisions} />
-            </Spread>
+            {showDecisionsSection && (
+              <Spread id="decisions" eyebrow="Engineering decisions" title="Tradeoffs and rationale">
+                <EngineeringDecisions decisions={project.decisions} />
+              </Spread>
+            )}
 
             <Spread
               id="rigor"

@@ -10,12 +10,32 @@ export const aiVideoOperations = {
   status: "production-implementation-qa-baseline",
   statusLabel: "Validated Implementation",
   summary:
-    "An automated social production pipeline in n8n that handles script generation, compliance checks, HeyGen video rendering, and scheduled publishing to LinkedIn and Instagram with error alerting.",
+    "n8n content pipeline that generates scripts, checks guardrails, renders HeyGen videos, and publishes to LinkedIn and Instagram.",
   metaDescription:
     "AI Video Operations case study covering n8n workflows, OpenAI, HeyGen, LinkedIn API, Instagram Graph API, Google Sheets, and automated social video publishing.",
   businessValue:
-    "The system turns social video production into a repeatable operating flow with scheduled content slots, platform-specific publishing, and guardrails that catch bad scripts, missing credits, invalid files, and failed uploads before they reach the account.",
-  role: "Automation engineer responsible for the end-to-end n8n architecture, AI prompt flow, platform-specific publishing logic, guardrail design, and QA hardening for both LinkedIn and Instagram.",
+    "Turns social video production into a repeatable flow with scheduled slots, validation gates, platform publishing, logs, and alerts.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "Content idea to scheduled social video post",
+    },
+    {
+      label: "Built",
+      value: "Script generation, QA gates, HeyGen rendering, and platform publishing",
+    },
+    {
+      label: "Role",
+      value: "n8n architecture, prompt flow, publishing logic, and QA hardening",
+    },
+    {
+      label: "Stack",
+      value: "n8n, OpenAI, HeyGen, LinkedIn API, Instagram Graph API",
+    },
+  ],
+  role: "n8n architecture, AI prompt flow, platform publishing logic, guardrail design, and QA hardening.",
   challenge: [
     "Daily short-form video output depended on many linked steps across ideation, scripting, generation, validation, upload, and publishing.",
     "LinkedIn and Instagram had different publishing mechanics, media requirements, and failure modes.",

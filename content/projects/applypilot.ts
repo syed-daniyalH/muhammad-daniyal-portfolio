@@ -12,12 +12,32 @@ export const applyPilot = {
     "https://drive.google.com/file/d/1I_oenMfSCJVKnmbgI5SuBEitoKrELe8I/view?usp=drivesdk",
   websiteLabel: "Watch demo clip",
   summary:
-    "A Python-based LinkedIn application workflow lab that uses browser automation and AI drafting to reduce repetitive application steps while keeping sensitive answers and final submission under human approval.",
+    "LinkedIn workflow lab that uses browser automation and AI drafting for repetitive steps while keeping sensitive decisions under human review.",
   metaDescription:
     "ApplyPilot LinkedIn workflow lab case study covering Python, Selenium, local browser automation, AI drafting, human approval gates, tracking, and responsible-use safeguards.",
   businessValue:
-    "ApplyPilot explores how a personal job-application assistant can reduce repetitive browser work and tracking overhead without pretending sensitive application decisions should run unattended.",
-  role: "Personal R&D builder responsible for the browser workflow architecture, LinkedIn automation path, responsible-use guardrails, human-review checkpoints, and lab hardening plan.",
+    "Explores a safer personal job-application assistant that reduces repetitive browser work without unattended submissions.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "Repetitive LinkedIn application steps to assisted review flow",
+    },
+    {
+      label: "Built",
+      value: "Browser automation, AI drafting, review checkpoints, and tracking",
+    },
+    {
+      label: "Role",
+      value: "Workflow architecture, responsible-use gates, and lab hardening",
+    },
+    {
+      label: "Stack",
+      value: "Python, Selenium, OpenAI, Flask, CSV",
+    },
+  ],
+  role: "Browser workflow architecture, LinkedIn automation path, responsible-use guardrails, human-review checkpoints, and lab hardening.",
   challenge: [
     "LinkedIn applications repeat the same navigation, opening, and form-filling work across many roles.",
     "Job applications still contain legally, professionally, and personally sensitive questions that should not be answered by a hidden autonomous agent.",

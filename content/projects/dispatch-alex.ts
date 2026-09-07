@@ -10,7 +10,7 @@ export const dispatchAlex = {
   status: "live-production",
   statusLabel: "Production System",
   summary:
-    "A bilingual dispatch platform that turns inbound Twilio SMS into structured jobs, assigns field technicians, manages approval queues, and synchronizes invoice records directly into QuickBooks Online.",
+    "Bilingual dispatch platform that turns Twilio SMS into reviewed jobs, technician work queues, and approved QuickBooks invoices.",
   metaDescription:
     "SM2 Dispatch System case study covering React, FastAPI, PostgreSQL, Twilio, Make.com, OpenAI-assisted bilingual parsing, role-separated portals, and production QuickBooks synchronization.",
   websiteUrl: "https://dispatch.sm2racing.app/admin",
@@ -18,8 +18,28 @@ export const dispatchAlex = {
   repoUrl: "https://github.com/nexoltechinc/clientcrew-dispatch",
   repoLabel: "GitHub repository",
   businessValue:
-    "The system gives SM2 one operational path from inbound service text to reviewed dispatch job, technician work, approved invoice, and accounting sync, with role-separated portals and production integrations.",
-  role: "Full-stack and automation engineer responsible for the React and TypeScript portals, FastAPI workflow services, PostgreSQL-backed operational state, Make.com intake architecture, and production QuickBooks synchronization design.",
+    "Creates one path from inbound service text to dispatch review, field execution, invoice approval, and accounting sync.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "Inbound SMS to reviewed dispatch job",
+    },
+    {
+      label: "Built",
+      value: "Admin portal, technician flow, invoice approval, and QBO sync",
+    },
+    {
+      label: "Role",
+      value: "Portal build, backend workflow services, intake logic, and sync design",
+    },
+    {
+      label: "Stack",
+      value: "React, FastAPI, PostgreSQL, Twilio, Make.com, QuickBooks",
+    },
+  ],
+  role: "React and TypeScript portal build, FastAPI workflow services, PostgreSQL state, Make.com intake, and QuickBooks sync design.",
   challenge: [
     "Inbound dealership and customer SMS had to become structured dispatch jobs without losing the real service context.",
     "Administrators and field technicians needed separate interfaces while still working from the same operational job state.",

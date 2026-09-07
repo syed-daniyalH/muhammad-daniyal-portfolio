@@ -15,6 +15,8 @@ export const venzoAiChatbot = {
   websiteLabel: "VenAI Agency website",
   businessValue:
     "Turns website conversations into booked consultations while keeping every booking state synced in GHL.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
   snapshot: [
     {
       label: "Use case",

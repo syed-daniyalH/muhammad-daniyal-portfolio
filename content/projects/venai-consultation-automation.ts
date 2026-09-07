@@ -12,12 +12,32 @@ export const venaiConsultationAutomation = {
   websiteUrl: "https://www.loom.com/share/0600fdf58bb74369a45aea63c2c05d96",
   websiteLabel: "View implementation walkthrough",
   summary:
-    "An onboarding and payment automation system that connects deal submission, client agreements, payment routing, onboarding intake, kickoff readiness, and synchronized GoHighLevel and n8n workflow states.",
+    "Stage 0 automation that moves won deals through agreement, payment, intake, and kickoff readiness while keeping GoHighLevel and n8n states aligned.",
   metaDescription:
     "VenAI Stage 0 case study covering GoHighLevel workflows, client onboarding form architecture, n8n Stripe invoice handling, completion-gated kickoff, CRM field protection, and Stage 0 data orchestration.",
   businessValue:
-    "The system gives VenAI one controlled path from closed-won deal to client kickoff, without mixing commercial terms into the client form or allowing agreement, payment, intake, and kickoff stages to drift out of sync.",
-  role: "Automation engineer responsible for Stage 0 workflow architecture, GHL form and field logic, n8n payment orchestration, onboarding data mapping, duplicate-protection rules, and kickoff release logic.",
+    "Gives VenAI one controlled path from closed-won deal to kickoff, with agreement, payment, intake, and booking status checked before release.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "Closed-won deal to client kickoff",
+    },
+    {
+      label: "Built",
+      value: "Agreement, payment, intake, and kickoff readiness flow",
+    },
+    {
+      label: "Role",
+      value: "GHL architecture, n8n routing, field mapping, and release logic",
+    },
+    {
+      label: "Stack",
+      value: "GoHighLevel, n8n, Stripe, Cal.com",
+    },
+  ],
+  role: "Stage 0 workflow architecture, GHL field logic, n8n payment routing, onboarding mapping, and kickoff gate design.",
   challenge: [
     "VenAI needed one consistent Stage 0 path from internal deal submission to agreement, payment, client intake, and kickoff.",
     "Commercial values such as setup fee, monthly fee, payment structure, and payment method had to stay controlled internally rather than becoming client-editable onboarding fields.",

@@ -10,7 +10,7 @@ export const sm2RaceControl = {
   status: "live-production",
   statusLabel: "Production System",
   summary:
-    "A full-stack motorsport operations platform that organizes race sessions, telemetry notes, OpenAI voice transcription, and Make.com OCR intake inside a unified FastAPI and PostgreSQL backend.",
+    "Motorsport operations platform that organizes events, sessions, voice notes, OCR intake, and review workflows in FastAPI and PostgreSQL.",
   metaDescription:
     "SM2 Racing case study covering Next.js, FastAPI, PostgreSQL, OpenAI transcription, Make.com OCR intake, role-based access, session history, and production QA release coverage.",
   websiteUrl: "https://sm2racing.app/login",
@@ -18,8 +18,28 @@ export const sm2RaceControl = {
   repoUrl: "https://github.com/syed-daniyalH/SM-Racing",
   repoLabel: "GitHub repository",
   businessValue:
-    "SM2 Racing gives race teams one reliable event-to-session record across a race weekend, so setup changes, voice notes, OCR sheets, review history, and exports stay attached to the right driver, vehicle, and session.",
-  role: "Full-stack engineer responsible for the event-first product architecture, Next.js and FastAPI implementation, session data workflows, OpenAI voice and Make.com OCR integration design, and production QA release planning.",
+    "Keeps race-weekend notes, setup data, files, and exports attached to the right driver, vehicle, and session.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "Race-weekend data to reviewable session records",
+    },
+    {
+      label: "Built",
+      value: "Event workspace, session data, voice notes, OCR intake, and exports",
+    },
+    {
+      label: "Role",
+      value: "Product architecture, full-stack build, integration design, and QA",
+    },
+    {
+      label: "Stack",
+      value: "Next.js, FastAPI, PostgreSQL, OpenAI, Make.com",
+    },
+  ],
+  role: "Event-first product architecture, Next.js and FastAPI implementation, session workflows, OpenAI voice path, Make.com OCR path, and QA planning.",
   challenge: [
     "Race-weekend information needed to move out of scattered notes and spreadsheets into one operational event and session record.",
     "Quick notes, detailed setup data, voice transcripts, OCR sheets, photos, and admin review all had to converge on the same session context.",

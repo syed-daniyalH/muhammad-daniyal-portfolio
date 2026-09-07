@@ -10,12 +10,32 @@ export const zohoRevenueOperations = {
   status: "delivered-audit-and-automation",
   statusLabel: "Delivered System",
   summary:
-    "A revenue operations workflow connecting lead intake, deal stages, and closed-won opportunities in Zoho CRM to automated invoicing and accounting synchronization in QuickBooks.",
+    "Revenue-ops automation that cleans Zoho CRM workflows and maps lead, commerce, and closed-won handoffs into QuickBooks.",
   metaDescription:
     "Zoho CRM Pipeline & Workflow case study covering CRM audit, workflow repair, field mapping, forecasting, WooCommerce, QuickBooks, and REST API integrations.",
   businessValue:
-    "The engagement improved CRM governance and revenue handoff clarity without claiming that every manual process disappeared.",
-  role: "CRM and automation engineer responsible for audit, workflow mapping, field consistency, integration repair, and revenue handoff documentation.",
+    "Improves CRM governance and revenue handoff clarity across sales, commerce, accounting, and project tracking.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "CRM audit to cleaner revenue handoff",
+    },
+    {
+      label: "Built",
+      value: "Workflow repairs, field mapping, commerce routing, and QBO handoff",
+    },
+    {
+      label: "Role",
+      value: "CRM audit, workflow mapping, integration repair, and documentation",
+    },
+    {
+      label: "Stack",
+      value: "Zoho CRM, QuickBooks, WooCommerce, Make.com, REST APIs",
+    },
+  ],
+  role: "CRM audit, workflow mapping, field consistency, integration repair, and revenue handoff documentation.",
   challenge: [
     "Pipeline data and workflow behavior needed audit and repair.",
     "Field mapping inconsistencies affected forecasting and handoff reliability.",

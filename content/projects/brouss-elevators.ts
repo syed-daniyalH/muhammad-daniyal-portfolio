@@ -10,12 +10,32 @@ export const broussElevators = {
   status: "implemented-final-validation-pending",
   statusLabel: "Client Implementation",
   summary:
-    "A bilingual GoHighLevel intake and support system that classifies service requests, routes emergency entrapment cases, and synchronizes customer data with Microsoft Dynamics 365 via validated webhooks.",
+    "Bilingual GHL chatbot that classifies elevator service requests, routes emergencies, and creates Dynamics 365 cases through validated webhooks.",
   metaDescription:
     "Brouss GHL Chatbot case study covering GoHighLevel Conversation AI, GPT-4.1 prompt design, webhook-based Dynamics 365 case creation, returning-user handling, bilingual QA remediation, and privacy-aware routing.",
   businessValue:
-    "The chatbot gives Brouss a more dependable first-response layer for elevator service, emergency, FAQ, and returning-customer requests while keeping case creation and customer verification rules explicit.",
-  role: "Conversational AI and automation engineer responsible for GoHighLevel chatbot architecture, bilingual prompt design, webhook remediation, returning-user flow design, QA fixes, and operational routing review.",
+    "Provides a dependable first-response layer for service, emergency, FAQ, and returning-customer requests while keeping case creation explicit.",
+  hideSolutionSection: true,
+  hideDecisionsSection: true,
+  snapshot: [
+    {
+      label: "Use case",
+      value: "Customer chat to classified elevator support case",
+    },
+    {
+      label: "Built",
+      value: "Bilingual intake, emergency routing, and D365 case creation",
+    },
+    {
+      label: "Role",
+      value: "Prompt architecture, GHL flow design, webhooks, and QA fixes",
+    },
+    {
+      label: "Stack",
+      value: "GoHighLevel, Conversation AI, Dynamics 365, Webhooks",
+    },
+  ],
+  role: "GHL chatbot architecture, bilingual prompt design, webhook remediation, returning-user flow, QA fixes, and routing review.",
   challenge: [
     "The live bot was failing core support work: some cases were not being created, some emergency cases were created empty, and some conversations ignored the real customer request.",
     "The prompt lacked company and FAQ context, so the chatbot could not answer basic service questions reliably.",
