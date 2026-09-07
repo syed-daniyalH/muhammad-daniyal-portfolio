@@ -10,3 +10,4 @@ export const BRAND_DESCRIPTION =
 
 export const BRAND_IMAGE_ALT = BRAND_FULL_TITLE;
 export const RESUME_PATH = "/resume.pdf";
+export const RESUME_FILE_NAME = "Muhammad-Daniyal-Resume.pdf";

@@ -1,7 +1,7 @@
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { Award, GraduationCap, Mail } from "lucide-react";
+import { Award, Download, GraduationCap, Mail } from "lucide-react";
 import Link from "next/link";
-import { RESUME_PATH } from "@/lib/branding";
+import { RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
 
 const CERTIFICATIONS = [
   { name: "n8n Automation", issuer: "Simplilearn", year: "2026" },
@@ -34,10 +34,10 @@ export function AboutSection(): React.JSX.Element {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={RESUME_PATH}
-                target="_blank"
-                rel="noreferrer"
+                download={RESUME_FILE_NAME}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border-strong bg-surface/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all hover:border-accent/60 hover:text-accent"
               >
+                <Download aria-hidden="true" className="size-4" />
                 Download Resume PDF
               </a>
               <Link

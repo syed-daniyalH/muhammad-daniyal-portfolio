@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { BRAND_NAME, RESUME_PATH } from "@/lib/branding";
+import { BRAND_NAME, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
 
 const DIRECT_LINKS = [
   {
@@ -32,7 +32,8 @@ const DIRECT_LINKS = [
     value: "Download PDF Resume",
     href: RESUME_PATH,
     icon: FileText,
-    external: true,
+    external: false,
+    downloadFileName: RESUME_FILE_NAME,
   },
 ] as const;
 
@@ -106,6 +107,7 @@ export function ContactSection(): React.JSX.Element {
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noreferrer" : undefined}
+                      download={"downloadFileName" in link ? link.downloadFileName : undefined}
                       className="group inline-flex items-center gap-2.5 font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border-strong/70 bg-surface text-muted-subtle transition-colors group-hover:border-accent/50 group-hover:bg-surface-elevated group-hover:text-accent">

@@ -26,6 +26,7 @@ export function ProjectPage({
   const renderableEvidence = project.evidence.filter(
     (asset) => Boolean(asset.src || asset.embedUrl || asset.externalUrl || asset.trace || asset.code),
   );
+  const hasSnapshot = Boolean(project.snapshot?.length);
 
   const tocItems = [
     { id: "overview", label: "Overview" },
@@ -49,11 +50,17 @@ export function ProjectPage({
           <ProjectTableOfContents items={tocItems} />
 
           <div className="min-w-0 flex-1">
-            <Spread id="overview" eyebrow="Executive summary" title="What was built">
+            <Spread
+              id="overview"
+              eyebrow={hasSnapshot ? "Project snapshot" : "Executive summary"}
+              title={hasSnapshot ? "At a glance" : "What was built"}
+            >
               <div className="space-y-7">
-                <p className="max-w-3xl text-base leading-8 text-foreground/85">
-                  {project.summary}
-                </p>
+                {!hasSnapshot && (
+                  <p className="max-w-3xl text-base leading-8 text-foreground/85">
+                    {project.summary}
+                  </p>
+                )}
                 <ProjectFactPanel project={project} />
                 {project.metrics && project.metrics.length > 0 && (
                   <div className="grid gap-3 md:grid-cols-2">

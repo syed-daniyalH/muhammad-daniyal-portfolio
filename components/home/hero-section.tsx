@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 
 import { flagshipProjects } from "@/content";
-import { RESUME_PATH } from "@/lib/branding";
+import { RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
 
 const HERO_FACTS = [
   {
@@ -75,11 +75,10 @@ export function HeroSection(): React.JSX.Element {
 
               <a
                 href={RESUME_PATH}
-                target="_blank"
-                rel="noreferrer"
+                download={RESUME_FILE_NAME}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                <FileText aria-hidden="true" className="size-4" />
+                <Download aria-hidden="true" className="size-4" />
                 Download Resume
               </a>
             </div>

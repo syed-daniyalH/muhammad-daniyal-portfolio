@@ -158,19 +158,21 @@ button:disabled {
   box-shadow: none;
 }
 
-/* Horizontal marquee used by the hero technology strip. Pure CSS,
-   pauses on hover/focus and is skipped entirely under reduced motion
-   below. */
+/* Horizontal marquee used by the technology and delivery-scope ribbons. */
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
 }
 
 .marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
   animation: marquee-scroll 32s linear infinite;
 }
 
@@ -235,26 +237,6 @@ button:disabled {
     transparent
   );
   animation: architecture-connector-travel-y 2.8s ease-in-out infinite;
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: marquee-scroll 35s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

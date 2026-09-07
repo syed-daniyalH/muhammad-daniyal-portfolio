@@ -6,8 +6,8 @@ import { ScrollReveal, StaggerGroup, staggerItemVariants } from "@/components/mo
 const EXPERIENCE_ITEMS = [
   {
     period: "Jun 2026 to Present",
-    title: "AI Automation Engineer & GHL Specialist",
-    organization: "Techionik (Client Projects)",
+    title: "Automation Engineer & GHL Specialist",
+    organization: "Hysentra (Client Projects)",
     selectedWork: "VenAI / Venus, Brouss Elevators",
     points: [
       "Designed VenAI client onboarding automation using GoHighLevel, n8n, Stripe, and Cal.com, connecting deal submission, dynamic service agreements, dual eSignatures, payment tracking, and kickoff booking.",
@@ -19,8 +19,8 @@ const EXPERIENCE_ITEMS = [
   },
   {
     period: "Dec 2025 to Jun 2026",
-    title: "Junior AI Automation Engineer",
-    organization: "Techionik · Lahore, Pakistan",
+    title: "Junior Automation Engineer",
+    organization: "Hysentra · Lahore, Pakistan",
     selectedWork: "Dispatch Alex, SM2 Racing, LinkedIn & Instagram Video Automation",
     points: [
       "Delivered n8n and Make.com automations for 3+ active clients by integrating OpenAI, Twilio, and CRM platforms, reducing manual processing time by approximately 70%.",

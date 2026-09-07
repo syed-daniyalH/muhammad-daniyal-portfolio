@@ -5,7 +5,7 @@ export function ProjectFactPanel({
 }: {
   project: PortfolioProject;
 }): React.JSX.Element {
-  const facts = [
+  const defaultFacts = [
     ["Project type", project.tier.replace("-", " ")],
     [
       "Core stack",
@@ -17,6 +17,11 @@ export function ProjectFactPanel({
     ["Role", project.role],
     ["Workflow stages", String(project.workflow.length)],
   ] as const;
+
+  const facts =
+    project.snapshot && project.snapshot.length > 0
+      ? project.snapshot.map((item) => [item.label, item.value] as const)
+      : defaultFacts;
 
   return (
     <div className="grid gap-3 md:grid-cols-2">

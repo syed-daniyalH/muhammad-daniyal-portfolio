@@ -98,6 +98,11 @@ export interface ProjectMetric {
   source: string;
 }
 
+export interface ProjectSnapshotItem {
+  label: string;
+  value: string;
+}
+
 export interface PortfolioProject {
   slug: string;
   route: `/case-studies/${string}` | `/lab/${string}`;
@@ -112,6 +117,7 @@ export interface PortfolioProject {
   repoUrl?: string;
   repoLabel?: string;
   businessValue: string;
+  snapshot?: readonly ProjectSnapshotItem[];
   challenge: string[];
   role: string;
   responsibilities: string[];

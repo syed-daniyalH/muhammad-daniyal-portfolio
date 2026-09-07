@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 
-import { BRAND_NAME, PROFESSIONAL_TITLE } from "@/lib/branding";
+import { BRAND_NAME, PROFESSIONAL_TITLE, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
 
 export function Footer(): React.JSX.Element {
   return (
@@ -62,13 +62,12 @@ export function Footer(): React.JSX.Element {
               </li>
               <li>
                 <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noreferrer"
+                  href={RESUME_PATH}
+                  download={RESUME_FILE_NAME}
                   className="inline-flex items-center gap-1 text-sm text-foreground/80 transition-colors hover:text-accent"
                 >
                   Resume
-                  <ArrowUpRight aria-hidden="true" className="size-3 text-muted-subtle" />
+                  <Download aria-hidden="true" className="size-3 text-muted-subtle" />
                 </a>
               </li>
               <li>

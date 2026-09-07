@@ -8,13 +8,31 @@ export const venzoAiChatbot = {
   shortTitle: "Venzo Booking",
   categoryLabel: "VENAI · AI AUTOMATION",
   summary:
-    "A conversational AI and booking automation system for VenAI Agency that qualifies prospects, routes high-intent leads into Cal.com scheduling, and synchronizes booking, reschedule, and cancellation events with GoHighLevel.",
+    "AI chat flow that qualifies prospects, books calls in Cal.com, and keeps GoHighLevel updated after confirmations, reschedules, and cancellations.",
   metaDescription:
-    "Venzo chatbot and booking-confirmation case study covering GoHighLevel Conversation AI, qualification logic, Cal.com scheduling, GHL CRM planning, booking confirmation, reschedule and cancellation automations, and QA validation.",
+    "Venzo chatbot and booking-confirmation case study covering Conversation AI, Cal.com scheduling, GoHighLevel booking sync, and QA validation.",
   websiteUrl: "https://www.venaiagency.com/",
   websiteLabel: "VenAI Agency website",
   businessValue:
-    "The system turns website conversations into qualified sales opportunities and then protects the handoff by keeping booking confirmation, reschedule, and cancellation events synchronized back into GoHighLevel.",
+    "Turns website conversations into booked consultations while keeping every booking state synced in GHL.",
+  snapshot: [
+    {
+      label: "Use case",
+      value: "Website chat to booked consultation",
+    },
+    {
+      label: "Built",
+      value: "Conversation AI, Cal.com routing, and GHL booking sync",
+    },
+    {
+      label: "Role",
+      value: "Conversation design, GHL automation, webhook mapping, and QA",
+    },
+    {
+      label: "Stack",
+      value: "GoHighLevel, Conversational AI, Cal.com, n8n",
+    },
+  ],
   challenge: [
     "Website prospects needed faster answers and a cleaner path from first question to booked consultation.",
     "Lead qualification needed to feel consultative rather than robotic or form-like.",
@@ -23,7 +41,7 @@ export const venzoAiChatbot = {
     "Once a call was booked, rescheduled, or cancelled, Cal.com events still had to update the right GHL contact and automation state without creating duplicates or stale reminders.",
   ],
   role:
-    "Implementation Specialist and Conversational AI & GHL Automation Developer responsible for chatbot conversation design, qualification logic, GHL CRM integration planning, booking and handoff flow design, Cal.com event automation, QA testing, and automation architecture.",
+    "Conversation design, GHL automation, Cal.com webhook mapping, CRM handoff, and QA validation.",
   responsibilities: [
     "Designed the core conversation framework for understanding, qualifying, capturing, converting, and handoff.",
     "Built qualification logic around business type, bottlenecks, outcomes, lead source, and buying intent.",
