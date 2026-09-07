@@ -52,7 +52,7 @@ export function HeroSection(): React.JSX.Element {
 
             <h1
               id="hero-title"
-              className="mt-5 text-[2.25rem] font-semibold leading-[1.12] tracking-[-0.025em] text-foreground sm:text-[3.15rem] lg:text-[3.85rem]"
+              className="mt-5 text-[2rem] font-semibold leading-[1.12] tracking-[-0.025em] text-foreground sm:text-[2.75rem] lg:text-[3.25rem]"
             >
               Technology is useful only when it makes work clearer, more dependable, and easier for people to own.
             </h1>
