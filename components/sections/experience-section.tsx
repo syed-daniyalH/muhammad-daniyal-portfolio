@@ -5,6 +5,20 @@ import { ScrollReveal, StaggerGroup, staggerItemVariants } from "@/components/mo
 
 const EXPERIENCE_ITEMS = [
   {
+    period: "Sep 2026 to Present",
+    title: "AI Automation Engineer",
+    organization: "MetaViz · Lahore, Pakistan",
+    selectedWork: "Retell AI, GoHighLevel, n8n, CloseBot",
+    points: [
+      "Building inbound and outbound AI Voice Agents using Retell AI, featuring custom prompt engineering, dynamic variable injection, and low-latency call handling.",
+      "Architecting GoHighLevel CRM architectures, multi-stage pipelines, automated workflows, and lead nurturing systems with zero dropped inquiries.",
+      "Developing resilient n8n API and webhook integrations connecting telephony events, scheduling calendars, and external databases.",
+      "Deploying AI chatbots using CloseBot for automated lead qualification, objection handling, and real-time customer workflow handoffs.",
+      "Leading technical client onboarding and discovery calls for Voice AI, GoHighLevel, and chatbot automation projects.",
+      "Executing end-to-end testing, post-call analysis automation, instant CRM contact updates, and production deployment pipelines.",
+    ],
+  },
+  {
     period: "Jun 2026 to Present",
     title: "Automation Engineer & GHL Specialist",
     organization: "Hysentra (Client Projects)",

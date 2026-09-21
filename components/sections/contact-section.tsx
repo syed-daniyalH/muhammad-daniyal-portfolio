@@ -5,13 +5,10 @@ import {
   ArrowUpRight,
   Calendar,
   CheckCircle2,
-  Clock,
   FileText,
   Github,
   Linkedin,
   Mail,
-  MessageSquare,
-  ShieldCheck,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { BRAND_NAME, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
