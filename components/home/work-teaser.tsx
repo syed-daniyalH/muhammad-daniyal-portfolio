@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { flagshipProjects } from "@/content";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { TechBadge } from "@/components/icons/tech-badge";
+import { SplitBentoCard } from "@/components/work/split-bento-card";
 
 export function WorkTeaser(): React.JSX.Element {
   return (
@@ -37,48 +37,10 @@ export function WorkTeaser(): React.JSX.Element {
           </Link>
         </ScrollReveal>
 
-        <div className="divide-y divide-border/50">
-          {flagshipProjects.map((project, index) => (
-            <ScrollReveal key={project.slug} delay={index * 0.06} y={12}>
-              <Link
-                href={project.route}
-                className="group block py-8 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:py-10"
-              >
-                <div className="grid gap-5 lg:grid-cols-[3.5rem_minmax(0,0.95fr)_minmax(0,1.1fr)_auto] lg:items-start lg:gap-8">
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-subtle">
-                      {project.categoryLabel ?? project.technologies[0]?.name ?? "Case study"}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent sm:text-[1.85rem]">
-                      {project.title}
-                    </h3>
-                  </div>
-
-                  <div>
-                    <p className="max-w-2xl text-sm leading-relaxed text-muted">
-                      {project.summary}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.technologies.slice(0, 4).map((technology) => (
-                        <TechBadge
-                          key={technology.name}
-                          name={technology.name}
-                          size="sm"
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent lg:justify-self-end">
-                    View case study
-                    <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </Link>
+        <div className="mt-12 space-y-8">
+          {flagshipProjects.slice(0, 3).map((project, index) => (
+            <ScrollReveal key={project.slug} delay={index * 0.08} y={14}>
+              <SplitBentoCard project={project} index={index + 1} />
             </ScrollReveal>
           ))}
         </div>

@@ -28,8 +28,8 @@ const projects: readonly PortfolioProject[] = portfolioProjects;
 
 test("portfolio registry contains the required project inventory", () => {
   assert.equal(projects.length, 9);
-  assert.equal(flagshipProjects.length, 4);
-  assert.equal(supportingProjects.length, 4);
+  assert.equal(flagshipProjects.length, 7);
+  assert.equal(supportingProjects.length, 1);
   assert.equal(systemsLabProjects.length, 1);
 
   const routes = projects.map((project) => project.route);

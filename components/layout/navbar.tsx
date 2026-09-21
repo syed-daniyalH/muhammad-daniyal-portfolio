@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { BRAND_NAME } from "@/lib/branding";
+import { BookingModal } from "@/components/ui/booking-modal";
 
 interface NavigationItem {
   label: string;
@@ -29,6 +30,7 @@ function isRouteActive(pathname: string, href: string): boolean {
 export function Navbar(): React.JSX.Element {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -90,16 +92,17 @@ export function Navbar(): React.JSX.Element {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-4">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-accent px-4.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all hover:bg-accent-strong"
+            <button
+              type="button"
+              onClick={() => setBookingModalOpen(true)}
+              className="group inline-flex items-center gap-1.5 rounded-full bg-accent px-4.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all hover:bg-accent-strong shadow-[0_0_16px_rgba(245,158,11,0.22)] active:scale-95 cursor-pointer"
             >
               Book an audit
               <ArrowUpRight
                 aria-hidden="true"
                 className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
-            </Link>
+            </button>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -157,19 +160,28 @@ export function Navbar(): React.JSX.Element {
                     View Case Studies
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </Link>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center w-full gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] rounded-full bg-accent text-accent-foreground transition-transform active:scale-95"
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setBookingModalOpen(true);
+                    }}
+                    className="inline-flex items-center justify-center w-full gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] rounded-full bg-accent text-accent-foreground transition-transform active:scale-95 shadow-[0_0_16px_rgba(245,158,11,0.25)] cursor-pointer"
                   >
                     Book an audit
                     <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </Link>
+                  </button>
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
+
+      <BookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => setBookingModalOpen(false)}
+      />
     </header>
   );
 }

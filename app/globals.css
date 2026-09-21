@@ -11,33 +11,32 @@
 :root {
   color-scheme: dark;
 
-  /* Neutral graphite scale (page chrome, from darkest to lightest) */
-  --console: #08080a;
-  --background: #0a0a0c;
-  --panel: #111114;
-  --surface: #17171b;
-  --surface-elevated: #1e1e23;
-  --border: #2a2a30;
-  --border-strong: #3a3a42;
-  --foreground: #f5f5f3;
-  --muted: #a3a3aa;
-  --muted-subtle: #6f6f78;
+  /* Neutral graphite & zinc scale */
+  --console: #060608;
+  --background: #09090b;
+  --panel: #111115;
+  --surface: #17171d;
+  --surface-elevated: #1f1f27;
+  --border: #26262f;
+  --border-strong: #383846;
+  --foreground: #f4f4f6;
+  --muted: #a1a1aa;
+  --muted-subtle: #71717a;
 
-  /* Brand accent - warm amber/brass, used for every interactive/brand moment */
-  --accent: #e3a548;
-  --accent-soft: #f2c983;
-  --accent-strong: #c98a2e;
-  --accent-foreground: #14110b;
+  /* High-contrast brand accent - crisp amber */
+  --accent: #f59e0b;
+  --accent-soft: #fbbf24;
+  --accent-strong: #d97706;
+  --accent-foreground: #09090b;
+  --accent-glow: rgba(245, 158, 11, 0.14);
 
   /* Secondary semantic tones */
-  --info: #7c93ad;
-  --success: #34d399;
-  --caution: #d97757;
+  --info: #38bdf8;
+  --success: #10b981;
+  --caution: #f97316;
+  --error: #ef4444;
 
-  /* Typography - serif display for editorial headlines, sans for reading
-     copy and UI chrome, mono for labels/eyebrows/code. Loaded via
-     next/font in app/layout.tsx; the fallbacks below cover the brief
-     flash before the webfont swaps in. */
+  /* Typography */
   --font-inter: Inter, ui-sans-serif, system-ui, sans-serif;
   --font-fraunces: "Fraunces", ui-serif, Georgia, serif;
   --font-plex-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
@@ -63,6 +62,7 @@
   --color-info: var(--info);
   --color-success: var(--success);
   --color-caution: var(--caution);
+  --color-error: var(--error);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-fraunces);
@@ -78,16 +78,18 @@
 html {
   background: var(--background);
   scroll-padding-top: 136px;
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(227, 165, 72, 0.055), transparent 34%),
-    radial-gradient(circle at 88% 88%, rgba(124, 147, 173, 0.05), transparent 28%),
-    linear-gradient(180deg, rgba(13, 13, 17, 0.98) 0%, rgba(10, 10, 12, 1) 42%, rgba(7, 7, 9, 1) 100%),
-    var(--background);
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245, 158, 11, 0.08), transparent),
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
   color: var(--foreground);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
@@ -260,5 +262,37 @@ button:disabled {
   .architecture-connector-beam-x,
   .architecture-connector-beam-y {
     animation: none;
+  }
+}
+
+/* Border Beam Animation */
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.animate-border-beam {
+  animation: border-beam linear infinite;
+}
+
+/* Print Stylesheet for Case Study PDF Exports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    background-image: none !important;
+  }
+  header, footer, nav, button, .no-print {
+    display: none !important;
+  }
+  .border, .rounded-2xl, .rounded-xl {
+    border: 1px solid #d1d5db !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+  }
+  h1, h2, h3, p, span, dl, dt, dd {
+    color: #000000 !important;
   }
 }

@@ -42,3 +42,4 @@ pnpm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+/output/

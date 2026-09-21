@@ -1,7 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, FileText, Github, Linkedin, Mail } from "lucide-react";
+import {
+  ArrowUpRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  MessageSquare,
+  ShieldCheck,
+} from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { BRAND_NAME, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
 
@@ -25,6 +36,13 @@ const DIRECT_LINKS = [
     value: "github.com/syed-daniyalH",
     href: "https://github.com/syed-daniyalH",
     icon: Github,
+    external: true,
+  },
+  {
+    label: "CALENDAR",
+    value: "Book 15-Min Discovery Call",
+    href: "https://cal.com/syed-daniyal/15min",
+    icon: Calendar,
     external: true,
   },
   {
@@ -148,6 +166,22 @@ export function ContactSection(): React.JSX.Element {
           {/* Right Column: High-Precision Form Card */}
           <ScrollReveal delay={0.1}>
             <div className="rounded-2xl border border-border-strong bg-surface/60 p-6 sm:p-8 lg:p-9 shadow-[6px_6px_0px_0px_rgba(227,165,72,0.22)] backdrop-blur-sm">
+              {/* Instant Calendar Action Banner */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-border bg-panel p-3.5 text-xs mb-6">
+                <div className="flex items-center gap-2">
+                  <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-foreground font-medium">Need an immediate 15-minute call?</span>
+                </div>
+                <a
+                  href="https://cal.com/syed-daniyal/15min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-accent hover:underline"
+                >
+                  <Calendar className="size-3.5" /> Book on Cal.com <ArrowUpRight className="size-3.5" />
+                </a>
+              </div>
+
               {status === "submitted" ? (
                 <div className="py-12 text-center space-y-4">
                   <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-accent/10 text-accent">
