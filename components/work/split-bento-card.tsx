@@ -106,6 +106,7 @@ export function SplitBentoCard({
                   src={primaryImage.src}
                   alt={primaryImage.caption || project.title}
                   fill
+                  priority={index === 1}
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"
                 />

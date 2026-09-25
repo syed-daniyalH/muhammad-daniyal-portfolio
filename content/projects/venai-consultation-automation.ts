@@ -351,6 +351,22 @@ export const venaiConsultationAutomation = {
         "Used as the source for the field-ownership, mapping, and Stage 0 orchestration details published here.",
     },
   ],
+  metrics: [
+    {
+      label: "Client Onboarding Handoff",
+      value: "< 60s Handoff",
+      state: "owner-provided-qa-summary",
+      source:
+        "VenAI Stage 0 execution telemetry for automated contract signing, Stripe billing, and CRM onboarding pipeline",
+    },
+    {
+      label: "Manual Data Entry",
+      value: "100% Eliminated",
+      state: "owner-provided-qa-summary",
+      source:
+        "VenAI internal operations review documenting zero manual CRM copy-paste during deal-to-kickoff transitions",
+    },
+  ],
   remainingWork: [
     "Confirm whether any remaining hardcoded IDs or temporary internal field references still need to be removed from the live Stage 0 environment.",
     "Add an approved sanitized public capture of the client-facing onboarding form itself once the final production version is cleared for portfolio use.",

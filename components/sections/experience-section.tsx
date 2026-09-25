@@ -20,8 +20,8 @@ const EXPERIENCE_ITEMS = [
   },
   {
     period: "Jun 2026 to Present",
-    title: "Automation Engineer & GHL Specialist",
-    organization: "Hysentra (Client Projects)",
+    title: "Automation Engineer & GHL Specialist (Contract)",
+    organization: "Hysentra · Client Engagements",
     selectedWork: "VenAI / Venus, Brouss Elevators",
     points: [
       "Designed VenAI client onboarding automation using GoHighLevel, n8n, Stripe, and Cal.com, connecting deal submission, dynamic service agreements, dual eSignatures, payment tracking, and kickoff booking.",

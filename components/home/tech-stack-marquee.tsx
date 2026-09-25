@@ -30,6 +30,10 @@ const CAPABILITY_AREAS = [
 
 const MARQUEE_TECH_STACK = [
   "GoHighLevel",
+  "Retell AI",
+  "Synthflow",
+  "ElevenLabs",
+  "CloseBot",
   "n8n",
   "Make.com",
   "Zoho CRM",

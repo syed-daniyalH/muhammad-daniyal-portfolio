@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
+import { IBM_Plex_Mono, Inter } from "next/font/google";
 
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -23,13 +23,6 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  axes: ["opsz", "SOFT"],
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -83,7 +76,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#0A0A0C",
+  themeColor: "#09090b",
   width: "device-width",
   initialScale: 1,
 };
@@ -123,7 +116,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${fraunces.variable} ${plexMono.variable}`}
+      className={`dark ${inter.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <body>

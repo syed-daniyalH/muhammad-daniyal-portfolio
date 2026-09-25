@@ -1,36 +1,35 @@
 "use client";
 
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Calendar, CheckCircle2, ShieldCheck, Volume2 } from "lucide-react";
 
-import { flagshipProjects } from "@/content";
-import { RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
+import { SITE_CONFIG } from "@/lib/site-config";
+import { AudioWaveform } from "@/components/case-study/audio-waveform";
+import { BookingModal } from "@/components/ui/booking-modal";
 
 const HERO_FACTS = [
   {
     label: "Core Specialization",
     value:
-      "CRM workflow architecture, AI-assisted customer workflows, and API integrations between business systems.",
+      "GoHighLevel pipelines, 24/7 AI voice intake (Retell / Synthflow), and API integrations.",
   },
   {
     label: "Core Stack",
     value:
-      "GoHighLevel, n8n, Make, Python, FastAPI, PostgreSQL, and RESTful webhooks.",
+      "GoHighLevel, n8n, Make.com, Python, FastAPI, PostgreSQL, and RESTful webhooks.",
   },
   {
-    label: "Implementation Standard",
+    label: "Engineering Standard",
     value:
-      "Data validation, webhook idempotency, error handling, retries, and documented testing.",
-  },
-  {
-    label: "Case Studies",
-    value: `${flagshipProjects.length} documented systems covering workflow diagrams, implementation decisions, and deliverables.`,
+      "Cryptographic HMAC signatures, idempotency deduplication, and 15-point live API audits.",
   },
 ] as const;
 
 export function HeroSection(): React.JSX.Element {
   const reducedMotion = useReducedMotion();
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
   return (
     <section
@@ -43,66 +42,152 @@ export function HeroSection(): React.JSX.Element {
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-start lg:gap-16"
+          className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(340px,0.85fr)] lg:items-start lg:gap-14"
         >
+          {/* Left Column: Positioning, Actions & Proof Bar */}
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-              AI Automation & Systems Engineer
-            </p>
+            {/* Status Radar Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-3.5 py-1.5 backdrop-blur-md">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted font-medium">
+                {SITE_CONFIG.getStatusPill()}
+              </span>
+            </div>
 
+            {/* Main Outcome-Led H1 */}
             <h1
               id="hero-title"
-              className="mt-5 text-[2rem] font-semibold leading-[1.12] tracking-[-0.025em] text-foreground sm:text-[2.75rem] lg:text-[3.25rem]"
+              className="mt-6 text-[clamp(2.35rem,5.2vw,4.15rem)] font-bold leading-[1.06] tracking-[-0.03em] text-foreground"
             >
-              Technology is useful only when it makes work clearer, more dependable, and easier for people to own.
+              GoHighLevel, Voice Agent & Webhook Infrastructure That Never Drops a Lead.
             </h1>
 
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.08rem]">
-              I design and implement CRM workflows, AI automation, backend integrations, and operational systems using GoHighLevel, n8n, Make, Python, and FastAPI.
+            {/* Subtitle */}
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.08rem]">
+              I design and implement custom CRM pipelines, 24/7 AI voice intake, and resilient webhook orchestration for high-volume service businesses — with cryptographic validation, idempotency, and retries built in from day one.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
-                href="/case-studies"
-                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            {/* Primary Action Buttons */}
+            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+              <button
+                type="button"
+                onClick={() => setBookingModalOpen(true)}
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background cursor-pointer shadow-lg shadow-accent/10"
               >
-                View Selected Work
+                <Calendar className="size-4" />
+                <span>Book an Architecture Audit</span>
+              </button>
+
+              <Link
+                href="#work-teaser"
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <span>Explore Systems</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 />
               </Link>
+            </div>
 
-              <a
-                href={RESUME_PATH}
-                download={RESUME_FILE_NAME}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <Download aria-hidden="true" className="size-4" />
-                Download Resume
-              </a>
+            {/* Above-the-fold Proof Bar */}
+            <div className="mt-12 border-t border-border/60 pt-8">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-subtle mb-4">
+                Verified Production Proof • Audited Against Live Platform APIs
+              </p>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {SITE_CONFIG.proofMetrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-xl border border-border/70 bg-surface/30 p-3.5 transition-colors hover:border-border-strong hover:bg-surface/50"
+                  >
+                    <div className="font-mono text-2xl font-bold tracking-tight text-accent sm:text-3xl">
+                      {metric.value}
+                    </div>
+                    <div className="mt-1 text-xs font-semibold text-foreground leading-snug">
+                      {metric.label}
+                    </div>
+                    {metric.sublabel && (
+                      <div className="mt-0.5 text-[10px] text-muted-subtle font-mono">
+                        {metric.sublabel}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border/60 bg-surface/40 p-6 sm:p-8">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-subtle mb-4">
-              Operational Profile
-            </p>
-            <dl className="divide-y divide-border/50">
-              {HERO_FACTS.map((fact) => (
-                <div key={fact.label} className="py-4.5 first:pt-0 last:pb-0">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-1.5 text-sm leading-relaxed text-foreground/85">
-                    {fact.value}
-                  </dd>
+          {/* Right Column: Interactive Voice AI Preview + Operational Profile */}
+          <div className="space-y-6">
+            {/* Interactive Voice Audio Demo Box */}
+            <div className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6 backdrop-blur-sm shadow-xl">
+              <div className="flex items-center justify-between border-b border-border/60 pb-3">
+                <div className="flex items-center gap-2">
+                  <span className="flex size-6 items-center justify-center rounded-md bg-accent/15 text-accent">
+                    <Volume2 className="size-3.5" />
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+                    Live Voice AI Audio Preview
+                  </span>
                 </div>
-              ))}
-            </dl>
+                <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-medium text-emerald-400">
+                  <CheckCircle2 className="size-2.5" /> 50+ Releases
+                </span>
+              </div>
+
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                Hear real after-hours call routing and intent classification with sub-1.5s response latency:
+              </p>
+
+              <div className="mt-4">
+                <AudioWaveform
+                  audioUrl="/media/brouss-synthflow-test-sanitized.wav"
+                  title="After-Hours Emergency Dispatch"
+                  metadata="Synthflow + ElevenLabs • 26 States Verified"
+                  className="bg-panel/70 p-4 border-border/60"
+                />
+              </div>
+
+              <div className="mt-4 flex items-center justify-between text-[10px] font-mono text-muted-subtle border-t border-border/40 pt-3">
+                <span className="flex items-center gap-1 text-emerald-400">
+                  <ShieldCheck className="size-3 text-emerald-400" />
+                  PII Sanitized
+                </span>
+                <span>Bilingual Dispatch Architecture</span>
+              </div>
+            </div>
+
+            {/* Operational Profile */}
+            <div className="rounded-2xl border border-border/60 bg-surface/40 p-5 sm:p-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-subtle mb-3">
+                Operational Architecture
+              </p>
+              <dl className="divide-y divide-border/50">
+                {HERO_FACTS.map((fact) => (
+                  <div key={fact.label} className="py-3 first:pt-0 last:pb-0">
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
+                      {fact.label}
+                    </dt>
+                    <dd className="mt-1 text-xs leading-relaxed text-foreground/85">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </motion.div>
       </div>
+
+      {/* Booking Dialog Modal */}
+      <BookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => setBookingModalOpen(false)}
+      />
     </section>
   );
 }

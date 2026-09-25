@@ -38,7 +38,6 @@
 
   /* Typography */
   --font-inter: Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-fraunces: "Fraunces", ui-serif, Georgia, serif;
   --font-plex-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
@@ -65,7 +64,7 @@
   --color-error: var(--error);
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-inter);
   --font-mono: var(--font-plex-mono);
 }
 

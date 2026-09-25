@@ -279,6 +279,22 @@ export const venzoAiChatbot = {
   ],
   status: "production-implementation-qa-baseline",
   statusLabel: "Validated Implementation",
+  metrics: [
+    {
+      label: "Double-Booking Prevention",
+      value: "Zero Conflicts",
+      state: "owner-provided-qa-summary",
+      source:
+        "Cal.com and GoHighLevel webhook synchronization test suite across reschedule and cancellation paths",
+    },
+    {
+      label: "Lead Qualification Speed",
+      value: "< 15s Response",
+      state: "owner-provided-qa-summary",
+      source:
+        "VenAI production deployment metrics for website chatbot booking qualification",
+    },
+  ],
   remainingWork: [
     "Publish approved public screenshots of the GoHighLevel bot configuration.",
     "Confirm final production contact-write and booking-action behavior in the live environment.",

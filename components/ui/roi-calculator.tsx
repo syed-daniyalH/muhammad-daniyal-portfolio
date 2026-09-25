@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Clock, DollarSign, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, DollarSign, Info, Sparkles } from "lucide-react";
+import { BookingModal } from "@/components/ui/booking-modal";
 
 interface RoiCalculatorProps {
   onBookAudit?: () => void;
@@ -12,10 +12,23 @@ interface RoiCalculatorProps {
 export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProps): React.JSX.Element {
   const [leads, setLeads] = useState<number>(350);
   const [minutesPerLead, setMinutesPerLead] = useState<number>(15);
+  const [hourlyRate, setHourlyRate] = useState<number>(45);
+  const [internalModalOpen, setInternalModalOpen] = useState<boolean>(false);
 
-  const monthlyHoursSaved = Math.round((leads * minutesPerLead) / 60);
-  const monthlyCostSaved = monthlyHoursSaved * 45; // Assumes conservative $45/hr blended ops labor cost
+  // 75% conservative automation efficiency factor for repetitive tasks
+  const automationEfficiency = 0.75;
+  const monthlyGrossHours = (leads * minutesPerLead) / 60;
+  const monthlyHoursSaved = Math.round(monthlyGrossHours * automationEfficiency);
+  const monthlyCostSaved = Math.round(monthlyHoursSaved * hourlyRate);
   const annualCostSaved = monthlyCostSaved * 12;
+
+  const handleAuditClick = () => {
+    if (onBookAudit) {
+      onBookAudit();
+    } else {
+      setInternalModalOpen(true);
+    }
+  };
 
   return (
     <div
@@ -27,29 +40,31 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
             <Sparkles className="size-3.5" />
           </span>
           <span className="font-mono text-xs uppercase tracking-widest text-accent font-semibold">
-            Interactive ROI Modeling
+            Interactive ROI & Capacity Modeling
           </span>
         </div>
-        <span className="font-mono text-[11px] text-muted">
-          Based on $45/hr blended operations labor
+        <span className="font-mono text-[11px] text-muted flex items-center gap-1">
+          <Info className="size-3 text-muted-subtle" />
+          Transparent 75% automation factor
         </span>
       </div>
 
       <div className="mt-6">
         <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-          Calculate Your Workflow Bottleneck Cost
+          Model Your Operations Bottleneck Cost
         </h3>
         <p className="mt-2 text-sm text-muted leading-relaxed max-w-2xl">
-          Manual data entry, disconnected calendars, and unverified intake pipelines quietly leak thousands of operational hours. Slide the parameters to model your potential reclaim.
+          Manual intake, duplicate data entry, and unverified webhook pipelines quietly drain team focus. Adjust the sliders to calculate how many hours your team can reclaim each month.
         </p>
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] items-center">
-        {/* Sliders */}
-        <div className="space-y-6">
+        {/* 3 Sliders */}
+        <div className="space-y-5">
+          {/* Slider 1: Leads */}
           <div className="rounded-xl border border-border/80 bg-panel/80 p-4 space-y-3">
             <div className="flex justify-between items-center text-xs font-semibold text-foreground">
-              <span>Monthly Inbound Leads / Operational Jobs</span>
+              <span>Monthly Inbound Leads / Service Inquiries</span>
               <span className="font-mono text-sm text-accent bg-accent/10 px-2.5 py-0.5 rounded border border-accent/20">
                 {leads.toLocaleString()} leads/mo
               </span>
@@ -71,9 +86,10 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
             </div>
           </div>
 
+          {/* Slider 2: Time spent */}
           <div className="rounded-xl border border-border/80 bg-panel/80 p-4 space-y-3">
             <div className="flex justify-between items-center text-xs font-semibold text-foreground">
-              <span>Manual Time Spent Per Lead (Intake, CRM, Invoicing)</span>
+              <span>Manual Time Per Lead (Intake, CRM, Invoicing)</span>
               <span className="font-mono text-sm text-accent bg-accent/10 px-2.5 py-0.5 rounded border border-accent/20">
                 {minutesPerLead} mins/lead
               </span>
@@ -94,6 +110,31 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
               <span>60 mins</span>
             </div>
           </div>
+
+          {/* Slider 3: Hourly Labor Cost */}
+          <div className="rounded-xl border border-border/80 bg-panel/80 p-4 space-y-3">
+            <div className="flex justify-between items-center text-xs font-semibold text-foreground">
+              <span>Blended Ops Labor Rate (Loaded Cost)</span>
+              <span className="font-mono text-sm text-accent bg-accent/10 px-2.5 py-0.5 rounded border border-accent/20">
+                ${hourlyRate}/hr
+              </span>
+            </div>
+            <input
+              type="range"
+              min="20"
+              max="120"
+              step="5"
+              aria-label="Blended Operations Hourly Rate"
+              value={hourlyRate}
+              onChange={(e) => setHourlyRate(Number(e.target.value))}
+              className="w-full accent-amber-500 cursor-pointer"
+            />
+            <div className="flex justify-between text-[11px] font-mono text-muted-subtle">
+              <span>$20/hr (entry ops)</span>
+              <span>$45/hr (standard)</span>
+              <span>$120/hr (exec/sales)</span>
+            </div>
+          </div>
         </div>
 
         {/* Dynamic Result Card */}
@@ -102,52 +143,53 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <span className="text-xs text-muted flex items-center gap-1.5 font-medium">
-                  <Clock className="size-3.5 text-accent" /> Hours Saved / mo
+                  <Clock className="size-3.5 text-accent" /> Reclaimed Time
                 </span>
                 <p className="font-mono text-3xl sm:text-4xl font-bold text-foreground">
-                  {monthlyHoursSaved.toLocaleString()}
-                  <span className="text-sm font-sans font-normal text-muted ml-1">hrs</span>
+                  ~{monthlyHoursSaved.toLocaleString()}
+                  <span className="text-sm font-sans font-normal text-muted ml-1">hrs/mo</span>
+                </p>
+                <p className="text-[10px] text-muted-subtle font-mono">
+                  {(monthlyHoursSaved * 12).toLocaleString()} hrs annually
                 </p>
               </div>
 
               <div className="space-y-1">
                 <span className="text-xs text-muted flex items-center gap-1.5 font-medium">
-                  <DollarSign className="size-3.5 text-emerald-400" /> Labor Saved / mo
+                  <DollarSign className="size-3.5 text-emerald-400" /> Capital Saved
                 </span>
                 <p className="font-mono text-3xl sm:text-4xl font-bold text-emerald-400">
                   ${monthlyCostSaved.toLocaleString()}
+                  <span className="text-sm font-sans font-normal text-muted ml-1">/mo</span>
+                </p>
+                <p className="text-[10px] text-muted-subtle font-mono">
+                  ${annualCostSaved.toLocaleString()} annualized
                 </p>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-border/60 flex items-center justify-between text-xs">
-              <span className="text-muted">Estimated Annualized Reclaim:</span>
-              <span className="font-mono font-bold text-foreground text-sm">
-                ${annualCostSaved.toLocaleString()} / year
-              </span>
+            <div className="pt-4 border-t border-border/60 text-xs text-muted leading-relaxed">
+              <span className="font-semibold text-foreground">Defensible calculation:</span>{" "}
+              Based on {leads} inquiries × {minutesPerLead} mins at ${hourlyRate}/hr loaded cost, assuming 75% automation capture.
             </div>
           </div>
 
           <div className="mt-6 pt-2">
-            {onBookAudit ? (
-              <button
-                type="button"
-                onClick={onBookAudit}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-soft shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all cursor-pointer"
-              >
-                Reclaim These Hours With Daniyal <ArrowRight className="size-4" />
-              </button>
-            ) : (
-              <Link
-                href="/contact"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-soft shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all"
-              >
-                Reclaim These Hours With Daniyal <ArrowRight className="size-4" />
-              </Link>
-            )}
+            <button
+              type="button"
+              onClick={handleAuditClick}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3.5 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-strong shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all cursor-pointer"
+            >
+              Reclaim These Hours With Daniyal <ArrowRight className="size-4" />
+            </button>
           </div>
         </div>
       </div>
+
+      <BookingModal
+        isOpen={internalModalOpen}
+        onClose={() => setInternalModalOpen(false)}
+      />
     </div>
   );
 }

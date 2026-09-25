@@ -6,6 +6,7 @@ export const broussVoiceAgent = {
   tier: "flagship",
   title: "Brouss AI Voice Agent",
   shortTitle: "Brouss Voice",
+  categoryLabel: "VOICE AI · SYNTHFLOW & GHL",
   status: "implemented-final-validation-pending",
   statusLabel: "Client Implementation",
   summary:

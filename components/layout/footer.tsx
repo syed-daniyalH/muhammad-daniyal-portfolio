@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 
 import { BRAND_NAME, PROFESSIONAL_TITLE, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export function Footer(): React.JSX.Element {
   return (
@@ -25,7 +26,7 @@ export function Footer(): React.JSX.Element {
                 <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
               </span>
               <span className="font-mono text-xs text-muted">
-                Systems Operational • Q4 Slots Open
+                {SITE_CONFIG.getStatusPill()}
               </span>
             </div>
           </div>
@@ -38,7 +39,7 @@ export function Footer(): React.JSX.Element {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link href="/case-studies" className="text-muted hover:text-foreground transition-colors">
-                  Selected Work (9 Systems)
+                  Selected Work ({SITE_CONFIG.totalCaseStudies} Systems)
                 </Link>
               </li>
               <li>
@@ -118,7 +119,7 @@ export function Footer(): React.JSX.Element {
                   href="/contact"
                   className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
                 >
-                  <span>Priority Intake Line</span>
+                  <span>Priority Intake Line (Direct)</span>
                   <ArrowUpRight aria-hidden="true" className="size-3" />
                 </Link>
               </li>

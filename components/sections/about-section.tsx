@@ -31,6 +31,10 @@ export function AboutSection(): React.JSX.Element {
               Connecting operations with reliable software and automation.
             </h1>
 
+            <blockquote className="mt-6 border-l-2 border-accent pl-4 text-sm italic text-foreground/90 leading-relaxed">
+              &ldquo;Technology is useful only when it makes work clearer, more dependable, and easier for people to own.&rdquo;
+            </blockquote>
+
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={RESUME_PATH}

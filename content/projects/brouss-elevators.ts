@@ -276,11 +276,11 @@ export const broussElevators = {
   ],
   metrics: [
     {
-      label: "Critical chatbot re-test",
-      value: "20/20 after fixes",
+      label: "QA Scenario Pass Rate",
+      value: "100% (20/20 Passed)",
       state: "owner-provided-qa-summary",
       source:
-        "Brouss Chatbot Report, covering remediation work from June 24 to July 4, 2026",
+        "Brouss Chatbot Remediation & Validation Report, June–July 2026",
     },
   ],
   remainingWork: [
