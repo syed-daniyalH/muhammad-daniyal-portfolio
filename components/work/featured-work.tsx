@@ -105,8 +105,8 @@ export function FeaturedWork(): React.JSX.Element {
     >
       {/* Decorative gradient blobs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-br from-amber-200/30 via-orange-100/20 to-transparent blur-3xl" />
-        <div className="absolute -right-40 top-80 h-[400px] w-[400px] rounded-full bg-gradient-to-bl from-blue-100/20 via-violet-100/15 to-transparent blur-3xl" />
+        <div className="absolute -top-32 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent blur-3xl" />
+        <div className="absolute -right-40 top-80 h-[400px] w-[400px] rounded-full bg-gradient-to-bl from-blue-500/8 via-violet-500/5 to-transparent blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -114,9 +114,9 @@ export function FeaturedWork(): React.JSX.Element {
         <ScrollReveal className="pb-12">
           <div className="max-w-4xl">
             {/* Label */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3.5 py-1.5">
-              <Zap className="size-3.5 text-amber-600" />
-              <span className="text-xs font-semibold tracking-wide text-amber-700">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5">
+              <Zap className="size-3.5 text-accent" />
+              <span className="text-xs font-semibold tracking-wide text-accent">
                 Case Studies
               </span>
             </div>
@@ -189,8 +189,8 @@ export function FeaturedWork(): React.JSX.Element {
 
         {/* Footer CTA */}
         <ScrollReveal>
-          <div className="mt-20 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-white via-amber-50/40 to-orange-50/30 p-10 text-center shadow-sm sm:p-14">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+          <div className="mt-20 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface via-accent/5 to-surface-elevated p-10 text-center shadow-sm sm:p-14">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
               Ready to build?
             </p>
             <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">

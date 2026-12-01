@@ -30,7 +30,7 @@ export function SplitBentoCard({
           <div>
             {/* Metadata Line */}
             <div className="flex items-center gap-2.5 text-xs">
-              <span className="inline-flex items-center justify-center rounded-md bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-700">
+              <span className="inline-flex items-center justify-center rounded-md bg-accent/15 px-2 py-0.5 font-mono text-[11px] font-bold text-accent">
                 {String(index).padStart(2, "0")}
               </span>
               <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
@@ -43,7 +43,7 @@ export function SplitBentoCard({
             </div>
 
             {/* Title */}
-            <h3 className="mt-3 flex items-start justify-between gap-4 text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-amber-600 sm:text-2xl lg:text-[1.7rem]">
+            <h3 className="mt-3 flex items-start justify-between gap-4 text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-2xl lg:text-[1.7rem]">
               <span>{project.title}</span>
               <ArrowUpRight
                 aria-hidden="true"
@@ -62,7 +62,7 @@ export function SplitBentoCard({
                 {displayMetrics.slice(0, 3).map((metric, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold text-emerald-700"
+                    className="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-400"
                   >
                     {metric.value} {metric.label}
                   </span>
