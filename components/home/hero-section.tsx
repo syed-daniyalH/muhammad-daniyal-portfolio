@@ -8,6 +8,8 @@ import { ArrowRight, Calendar, CheckCircle2, ShieldCheck, Volume2 } from "lucide
 import { SITE_CONFIG } from "@/lib/site-config";
 import { AudioWaveform } from "@/components/case-study/audio-waveform";
 import { BookingModal } from "@/components/ui/booking-modal";
+import { TextSplitReveal } from "@/components/motion/text-split-reveal";
+import { MagneticButton } from "@/components/motion/magnetic-button";
 
 const HERO_FACTS = [
   {
@@ -62,7 +64,9 @@ export function HeroSection(): React.JSX.Element {
               id="hero-title"
               className="mt-6 text-[clamp(2.35rem,5.2vw,4.15rem)] font-bold leading-[1.06] tracking-[-0.03em] text-foreground"
             >
-              GoHighLevel, Voice Agent & Webhook Infrastructure That Never Drops a Lead.
+              <TextSplitReveal delay={0.2}>
+                GoHighLevel, Voice Agent & Webhook Infrastructure That Never Drops a Lead.
+              </TextSplitReveal>
             </h1>
 
             {/* Subtitle */}
@@ -72,25 +76,29 @@ export function HeroSection(): React.JSX.Element {
 
             {/* Primary Action Buttons */}
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <button
-                type="button"
-                onClick={() => setBookingModalOpen(true)}
-                className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background cursor-pointer shadow-lg shadow-accent/10"
-              >
-                <Calendar className="size-4" />
-                <span>Book an Architecture Audit</span>
-              </button>
+              <MagneticButton strength={0.25}>
+                <button
+                  type="button"
+                  onClick={() => setBookingModalOpen(true)}
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background cursor-pointer shadow-lg shadow-accent/10"
+                >
+                  <Calendar className="size-4" />
+                  <span>Book an Architecture Audit</span>
+                </button>
+              </MagneticButton>
 
-              <Link
-                href="#work-teaser"
-                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <span>Explore Systems</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                />
-              </Link>
+              <MagneticButton strength={0.2}>
+                <Link
+                  href="#work-teaser"
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span>Explore Systems</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  />
+                </Link>
+              </MagneticButton>
             </div>
 
             {/* Above-the-fold Proof Bar */}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { TextSplitReveal } from "@/components/motion/text-split-reveal";
 
 const DELIVERY_STEPS = [
   {
@@ -68,7 +69,7 @@ export function ProcessSection({
             id="delivery-title"
             className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-foreground sm:text-[3.5rem] lg:text-[4.25rem]"
           >
-            A repeatable process with room for judgement.
+            <TextSplitReveal>A repeatable process with room for judgement.</TextSplitReveal>
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Every engagement has a clear method, but the decisions stay tied to the operation in front of us: the people, the tools, the edge cases, and the parts of the workflow that need human ownership.

@@ -11,11 +11,14 @@ import {
   Mail,
 } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { TextSplitReveal } from "@/components/motion/text-split-reveal";
+import { MagneticButton } from "@/components/motion/magnetic-button";
 import { BRAND_NAME, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
 
 const DIRECT_LINKS = [
   {
     label: "EMAIL",
+    placeholder: "Reveal email address",
     value: "daniyalhaider784@gmail.com",
     href: "mailto:daniyalhaider784@gmail.com",
     icon: Mail,
@@ -23,6 +26,7 @@ const DIRECT_LINKS = [
   },
   {
     label: "LINKEDIN",
+    placeholder: "View LinkedIn profile",
     value: "linkedin.com/in/syeddaniyalhaider3",
     href: "https://linkedin.com/in/syeddaniyalhaider3",
     icon: Linkedin,
@@ -30,6 +34,7 @@ const DIRECT_LINKS = [
   },
   {
     label: "GITHUB",
+    placeholder: "View GitHub repositories",
     value: "github.com/syed-daniyalH",
     href: "https://github.com/syed-daniyalH",
     icon: Github,
@@ -37,6 +42,7 @@ const DIRECT_LINKS = [
   },
   {
     label: "CALENDAR",
+    placeholder: "Book 15-Min Discovery Call",
     value: "Book 15-Min Discovery Call",
     href: "https://cal.com/syed-daniyal/15min",
     icon: Calendar,
@@ -44,6 +50,7 @@ const DIRECT_LINKS = [
   },
   {
     label: "RESUME",
+    placeholder: "Download PDF Resume",
     value: "Download PDF Resume",
     href: RESUME_PATH,
     icon: FileText,
@@ -53,6 +60,7 @@ const DIRECT_LINKS = [
 ] as const;
 
 export function ContactSection(): React.JSX.Element {
+  const [revealedLinks, setRevealedLinks] = useState<Set<string>>(new Set());
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -102,37 +110,51 @@ export function ContactSection(): React.JSX.Element {
                 id="contact-title"
                 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-foreground sm:text-[3.5rem] lg:text-[4.15rem]"
               >
-                What feels harder than it should?
+                <TextSplitReveal>What feels harder than it should?</TextSplitReveal>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 Describe the workflow, where it slows down, and what a better outcome would look like. I’ll review the context and suggest a useful next step.
               </p>
             </div>
 
-            {/* Direct Info Rows with Professional Icon Badges */}
+            {/* Direct Info Rows — reveal on click */}
             <div className="border-t border-border/50 divide-y divide-border/50">
               {DIRECT_LINKS.map((link) => {
                 const Icon = link.icon;
+                const isRevealed = revealedLinks.has(link.label);
                 return (
                   <div key={link.label} className="grid grid-cols-[6rem_1fr] items-center py-4 text-sm">
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-subtle">
                       {link.label}
                     </span>
-                    <a
-                      href={link.href}
-                      target={link.external ? "_blank" : undefined}
-                      rel={link.external ? "noreferrer" : undefined}
-                      download={"downloadFileName" in link ? link.downloadFileName : undefined}
-                      className="group inline-flex items-center gap-2.5 font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                    >
-                      <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border-strong/70 bg-surface text-muted-subtle transition-colors group-hover:border-accent/50 group-hover:bg-surface-elevated group-hover:text-accent">
-                        <Icon className="size-3.5" />
-                      </div>
-                      <span className="break-all sm:break-normal">{link.value}</span>
-                      {link.external && (
-                        <ArrowUpRight aria-hidden="true" className="size-3.5 text-muted-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-                      )}
-                    </a>
+                    {isRevealed ? (
+                      <a
+                        href={link.href}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noreferrer" : undefined}
+                        download={"downloadFileName" in link ? link.downloadFileName : undefined}
+                        className="group inline-flex items-center gap-2.5 font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent animate-in fade-in duration-300"
+                      >
+                        <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-accent/10 text-accent transition-colors group-hover:border-accent/60 group-hover:bg-accent/15">
+                          <Icon className="size-3.5" />
+                        </div>
+                        <span className="break-all sm:break-normal">{link.value}</span>
+                        {link.external && (
+                          <ArrowUpRight aria-hidden="true" className="size-3.5 text-muted-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                        )}
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setRevealedLinks((prev) => new Set(prev).add(link.label))}
+                        className="group inline-flex items-center gap-2.5 font-medium text-muted-subtle transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+                      >
+                        <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border-strong/70 bg-surface text-muted-subtle transition-colors group-hover:border-accent/50 group-hover:bg-surface-elevated group-hover:text-accent">
+                          <Icon className="size-3.5" />
+                        </div>
+                        <span>{link.placeholder}</span>
+                      </button>
+                    )}
                   </div>
                 );
               })}
@@ -318,14 +340,16 @@ export function ContactSection(): React.JSX.Element {
                   </div>
 
                   {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="w-full inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-accent-foreground transition-all duration-200 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.99] disabled:opacity-50"
-                  >
-                    {status === "submitting" ? "Opening email..." : "SEND PROJECT ENQUIRY"}
-                    <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </button>
+                  <MagneticButton strength={0.15} className="w-full">
+                    <button
+                      type="submit"
+                      disabled={status === "submitting"}
+                      className="w-full inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-accent-foreground transition-all duration-200 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.99] disabled:opacity-50"
+                    >
+                      {status === "submitting" ? "Opening email..." : "SEND PROJECT ENQUIRY"}
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                    </button>
+                  </MagneticButton>
                 </form>
               )}
             </div>

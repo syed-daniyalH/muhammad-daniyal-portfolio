@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function CaseStudiesPage(): React.JSX.Element {
   return (
-    <main id="main-content" className="min-h-screen bg-background pt-16 text-foreground">
+    <main id="main-content" className="theme-light min-h-screen bg-background pt-16 text-foreground">
       <FeaturedWork />
     </main>
   );

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Cpu, Database, Network, Workflow } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { TextSplitReveal } from "@/components/motion/text-split-reveal";
+import { MagneticButton } from "@/components/motion/magnetic-button";
 import { TechBadge } from "@/components/icons/tech-badge";
 
 const SERVICES_LIST = [
@@ -127,27 +129,31 @@ export function ServicesSection(): React.JSX.Element {
             id="services-title"
             className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-foreground sm:text-[3.5rem] lg:text-[4.25rem]"
           >
-            Engineering automation that connects AI, CRMs, APIs, and business operations.
+            <TextSplitReveal>Engineering automation that connects AI, CRMs, APIs, and business operations.</TextSplitReveal>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             I design and implement resilient automation systems built around real operational requirements. Every workflow is architected with strict validation, error handling, and clean documentation.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
-            >
-              Book an automation audit
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-            <Link
-              href="/case-studies"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              View Case Studies
-              <ArrowUpRight aria-hidden="true" className="size-4" />
-            </Link>
+            <MagneticButton strength={0.25}>
+              <Link
+                href="/contact"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              >
+                Book an automation audit
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Link>
+            </MagneticButton>
+            <MagneticButton strength={0.2}>
+              <Link
+                href="/case-studies"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                View Case Studies
+                <ArrowUpRight aria-hidden="true" className="size-4" />
+              </Link>
+            </MagneticButton>
           </div>
         </ScrollReveal>
 

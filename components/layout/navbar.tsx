@@ -67,7 +67,7 @@ export function Navbar(): React.JSX.Element {
               {BRAND_NAME}
             </span>
             <span className="text-[0.68rem] font-mono uppercase tracking-[0.18em] text-accent mt-0.5">
-              AI Automation & Systems Engineer
+              Automation Engineer & GHL Specialist
             </span>
           </Link>
 

@@ -275,6 +275,33 @@ button:disabled {
   animation: border-beam linear infinite;
 }
 
+/* Light theme scope - used by case studies page */
+.theme-light {
+  color-scheme: light;
+
+  --console: #ffffff;
+  --background: #f7f8fa;
+  --panel: #ffffff;
+  --surface: #ffffff;
+  --surface-elevated: #f0f2f5;
+  --border: #e3e5ea;
+  --border-strong: #c8cdd6;
+  --foreground: #0a0a12;
+  --muted: #52566a;
+  --muted-subtle: #8b90a0;
+
+  --accent: #f59e0b;
+  --accent-soft: #fbbf24;
+  --accent-strong: #d97706;
+  --accent-foreground: #ffffff;
+  --accent-glow: rgba(245, 158, 11, 0.06);
+}
+
+.theme-light ::selection {
+  background: rgba(245, 158, 11, 0.18);
+  color: #0a0a12;
+}
+
 /* Print Stylesheet for Case Study PDF Exports */
 @media print {
   body {

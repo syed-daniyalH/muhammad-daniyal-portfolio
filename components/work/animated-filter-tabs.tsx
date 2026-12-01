@@ -45,23 +45,23 @@ export function AnimatedFilterTabs({
               <motion.div
                 layoutId="activeFilterPill"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                className="absolute inset-0 rounded-full bg-accent shadow-[0_0_16px_rgba(245,158,11,0.3)]"
+                className="absolute inset-0 rounded-full bg-foreground shadow-sm"
               />
             )}
             <span
               className={`relative z-10 flex items-center gap-1.5 transition-colors ${
                 isActive
-                  ? "font-bold text-accent-foreground"
+                  ? "font-bold text-background"
                   : "text-muted hover:text-foreground"
               }`}
             >
               <span>{tab.label}</span>
               {typeof tab.count === "number" && (
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
                     isActive
-                      ? "bg-black/20 text-accent-foreground"
-                      : "bg-surface text-muted-subtle"
+                      ? "bg-background/15 text-background"
+                      : "bg-surface-elevated text-muted-subtle"
                   }`}
                 >
                   {tab.count}

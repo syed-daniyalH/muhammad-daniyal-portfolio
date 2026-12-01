@@ -2,25 +2,16 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Zap } from "lucide-react";
 
 import { portfolioProjects } from "@/content";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { SplitBentoCard } from "@/components/work/split-bento-card";
 import { AnimatedFilterTabs, FilterTabItem } from "@/components/work/animated-filter-tabs";
-import { TechBadge } from "@/components/icons/tech-badge";
+import { TextSplitReveal } from "@/components/motion/text-split-reveal";
+import { AnimatedCounter } from "@/components/motion/animated-counter";
+import { MagneticButton } from "@/components/motion/magnetic-button";
 import type { PortfolioProject } from "@/types/portfolio";
-
-const CASE_STUDY_PILLS = [
-  "GoHighLevel",
-  "Make.com",
-  "Power Automate",
-  "Zoho CRM",
-  "Python",
-  "REST APIs",
-  "n8n",
-  "OpenAI",
-] as const;
 
 function matchesFilter(project: PortfolioProject, filterId: string): boolean {
   if (filterId === "all") return true;
@@ -110,38 +101,75 @@ export function FeaturedWork(): React.JSX.Element {
     <section
       id="case-studies"
       aria-labelledby="case-studies-title"
-      className="scroll-mt-24 border-b border-border/50 bg-background py-20 sm:py-28"
+      className="relative scroll-mt-24 bg-background pb-24 pt-20 sm:pt-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="border-b border-border/50 pb-10">
+      {/* Decorative gradient blobs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-br from-amber-200/30 via-orange-100/20 to-transparent blur-3xl" />
+        <div className="absolute -right-40 top-80 h-[400px] w-[400px] rounded-full bg-gradient-to-bl from-blue-100/20 via-violet-100/15 to-transparent blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Hero Section */}
+        <ScrollReveal className="pb-12">
           <div className="max-w-4xl">
-            <div className="flex items-center gap-2">
-              <span className="flex size-5 items-center justify-center rounded bg-accent/10 text-accent border border-accent/20">
-                <Sparkles className="size-3" />
+            {/* Label */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-200/80 bg-amber-50 px-3.5 py-1.5">
+              <Zap className="size-3.5 text-amber-600" />
+              <span className="text-xs font-semibold tracking-wide text-amber-700">
+                Case Studies
               </span>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent font-semibold">
-                Systems & Case Studies
-              </p>
             </div>
+
+            {/* Heading */}
             <h1
               id="case-studies-title"
-              className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-foreground sm:text-[3.5rem] lg:text-[4.25rem]"
+              className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[3.75rem] lg:text-[4.5rem]"
             >
-              Documented Systems & Implementations
+              <TextSplitReveal>Systems that</TextSplitReveal>{" "}
+              <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 bg-clip-text text-transparent">
+                <TextSplitReveal delay={0.3}>actually ship</TextSplitReveal>
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.05rem]">
-              Explore {portfolioProjects.length} production-grade architectures spanning GoHighLevel workflows, AI voice agents, and fault-tolerant backend webhook pipelines. Each system is documented with architectural decisions and verified metrics.
+
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              {portfolioProjects.length} production-grade architectures — from GoHighLevel workflows
+              to AI voice agents and fault-tolerant webhook pipelines. Every system documented with
+              real metrics.
             </p>
+
+            {/* Stats row */}
+            <div className="mt-8 flex flex-wrap items-center gap-6 sm:gap-10">
+              <div className="flex items-baseline gap-2">
+                <AnimatedCounter
+                  target={portfolioProjects.length}
+                  className="text-3xl font-black tracking-tight text-foreground sm:text-4xl"
+                />
+                <span className="text-sm font-medium text-muted">Systems Built</span>
+              </div>
+              <div className="h-8 w-px bg-border" />
+              <div className="flex items-baseline gap-2">
+                <AnimatedCounter
+                  target={5}
+                  suffix="+"
+                  className="text-3xl font-black tracking-tight text-foreground sm:text-4xl"
+                />
+                <span className="text-sm font-medium text-muted">Platforms</span>
+              </div>
+              <div className="h-8 w-px bg-border" />
+              <div className="flex items-baseline gap-2">
+                <AnimatedCounter
+                  target={100}
+                  suffix="%"
+                  className="text-3xl font-black tracking-tight text-foreground sm:text-4xl"
+                />
+                <span className="text-sm font-medium text-muted">Production</span>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {CASE_STUDY_PILLS.map((pill) => (
-              <TechBadge key={pill} name={pill} size="md" />
-            ))}
-          </div>
-
-          {/* Interactive Framer Motion Filter Tabs */}
-          <div className="mt-10 pt-8 border-t border-border/40">
+          {/* Filter Tabs */}
+          <div className="mt-10 border-t border-border pt-6">
             <AnimatedFilterTabs
               tabs={filterTabs}
               active={activeFilter}
@@ -150,32 +178,40 @@ export function FeaturedWork(): React.JSX.Element {
           </div>
         </ScrollReveal>
 
-        {/* Dynamic Case Study Bento Grid */}
-        <div className="mt-12 space-y-8">
+        {/* Case Study Cards */}
+        <div className="space-y-6">
           {filteredProjects.map((project, index) => (
-            <ScrollReveal key={project.slug} delay={index * 0.05} y={12}>
+            <ScrollReveal key={project.slug} delay={index * 0.04} y={10}>
               <SplitBentoCard project={project} index={index + 1} />
             </ScrollReveal>
           ))}
         </div>
 
-        {/* Footer Help Banner */}
-        <div className="mt-16 rounded-2xl border border-border bg-surface/60 p-8 text-center space-y-4">
-          <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-            Looking for a custom architecture audit?
-          </h3>
-          <p className="text-xs sm:text-sm text-muted max-w-lg mx-auto leading-relaxed">
-            I can inspect your current GoHighLevel workflows, n8n webhook listeners, or database integrations to find hidden bottlenecks and silent data drops.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-soft shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all"
-            >
-              Book an Architecture Audit <ArrowUpRight className="size-4" />
-            </Link>
+        {/* Footer CTA */}
+        <ScrollReveal>
+          <div className="mt-20 overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-white via-amber-50/40 to-orange-50/30 p-10 text-center shadow-sm sm:p-14">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+              Ready to build?
+            </p>
+            <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              Let&apos;s architect your next system
+            </h3>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+              I audit GoHighLevel workflows, n8n pipelines, and database integrations to find bottlenecks and silent data drops.
+            </p>
+            <div className="mt-6">
+              <MagneticButton strength={0.25}>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-sm font-bold text-background transition-all hover:scale-[1.02] hover:shadow-lg active:scale-[0.98]"
+                >
+                  Book an Audit
+                  <ArrowUpRight className="size-4" />
+                </Link>
+              </MagneticButton>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

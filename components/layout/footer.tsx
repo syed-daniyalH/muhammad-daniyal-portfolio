@@ -145,9 +145,6 @@ export function Footer(): React.JSX.Element {
           <p>
             © {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.
           </p>
-          <p className="font-mono text-[11px]">
-            Engineered with Next.js 15, Tailwind CSS v4 & Framer Motion
-          </p>
         </div>
       </div>
     </footer>
