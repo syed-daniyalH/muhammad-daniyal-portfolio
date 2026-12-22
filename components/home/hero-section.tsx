@@ -3,10 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Calendar, CheckCircle2, ShieldCheck, Volume2 } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 
 import { SITE_CONFIG } from "@/lib/site-config";
-import { AudioWaveform } from "@/components/case-study/audio-waveform";
 import { BookingModal } from "@/components/ui/booking-modal";
 import { TextSplitReveal } from "@/components/motion/text-split-reveal";
 import { MagneticButton } from "@/components/motion/magnetic-button";
@@ -137,48 +136,9 @@ export function HeroSection(): React.JSX.Element {
             </div>
           </div>
 
-          {/* Right Column: Interactive Voice AI Preview + Operational Profile */}
-          <div className="space-y-6">
-            {/* Interactive Voice Audio Demo Box */}
-            <div className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6 backdrop-blur-sm shadow-xl">
-              <div className="flex items-center justify-between border-b border-border/60 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="flex size-6 items-center justify-center rounded-md bg-accent/15 text-accent">
-                    <Volume2 className="size-3.5" />
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
-                    Live Voice AI Audio Preview
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-medium text-emerald-400">
-                  <CheckCircle2 className="size-2.5" /> 50+ Releases
-                </span>
-              </div>
-
-              <p className="mt-3 text-xs leading-relaxed text-muted">
-                Hear real after-hours call routing and intent classification with sub-1.5s response latency:
-              </p>
-
-              <div className="mt-4">
-                <AudioWaveform
-                  audioUrl="/media/brouss-synthflow-test-sanitized.wav"
-                  title="After-Hours Emergency Dispatch"
-                  metadata="Synthflow + ElevenLabs • 26 States Verified"
-                  className="bg-panel/70 p-4 border-border/60"
-                />
-              </div>
-
-              <div className="mt-4 flex items-center justify-between text-[10px] font-mono text-muted-subtle border-t border-border/40 pt-3">
-                <span className="flex items-center gap-1 text-emerald-400">
-                  <ShieldCheck className="size-3 text-emerald-400" />
-                  PII Sanitized
-                </span>
-                <span>Bilingual Dispatch Architecture</span>
-              </div>
-            </div>
-
-            {/* Operational Profile */}
-            <div className="rounded-2xl border border-border/60 bg-surface/40 p-5 sm:p-6">
+          {/* Right Column: Operational Architecture fact panel */}
+          <div>
+            <div className="rounded-2xl border border-border/60 bg-surface/40 p-5 sm:p-6 lg:sticky lg:top-28">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-subtle mb-3">
                 Operational Architecture
               </p>
