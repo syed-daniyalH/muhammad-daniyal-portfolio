@@ -6,6 +6,7 @@ import { ScrollReveal, StaggerGroup, staggerItemVariants } from "@/components/mo
 const EXPERIENCE_ITEMS = [
   {
     period: "Sep 2026 to Present",
+    engagement: "Full-time",
     title: "AI Automation Engineer",
     organization: "MetaViz · Lahore, Pakistan",
     selectedWork: "Retell AI, GoHighLevel, n8n, CloseBot",
@@ -20,7 +21,8 @@ const EXPERIENCE_ITEMS = [
   },
   {
     period: "Jun 2026 to Present",
-    title: "Automation Engineer & GHL Specialist (Contract)",
+    engagement: "Contract · Ongoing",
+    title: "Automation Engineer & GHL Specialist",
     organization: "Hysentra · Client Engagements",
     selectedWork: "VenAI / Venus, Brouss Elevators",
     points: [
@@ -33,6 +35,7 @@ const EXPERIENCE_ITEMS = [
   },
   {
     period: "Dec 2025 to Jun 2026",
+    engagement: "Full-time",
     title: "Junior Automation Engineer",
     organization: "Hysentra · Lahore, Pakistan",
     selectedWork: "Dispatch Alex, SM2 Racing, LinkedIn & Instagram Video Automation",
@@ -128,6 +131,9 @@ export function ExperienceSection(): React.JSX.Element {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent font-semibold">
                       {item.period}
+                    </span>
+                    <span className="inline-flex items-center rounded-sm border border-border/80 bg-surface/60 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+                      {item.engagement}
                     </span>
                     <span className="text-border-strong">·</span>
                     <span className="font-mono text-[10px] text-muted-subtle uppercase tracking-[0.12em]">
