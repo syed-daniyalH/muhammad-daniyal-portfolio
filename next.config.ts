@@ -10,6 +10,7 @@ const contentSecurityPolicy = [
   "font-src 'self' data:",
   "media-src 'self' blob:",
   "connect-src 'self' https://*.neon.tech wss://*.neon.tech ws: wss:",
+  "frame-src 'self' https://cal.com https://*.cal.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
