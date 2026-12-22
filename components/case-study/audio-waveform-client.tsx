@@ -198,7 +198,7 @@ export function AudioWaveformClient({
                 ? "Pause voice-agent recording"
                 : "Play voice-agent recording"
             }
-            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-[0_12px_30px_rgba(227,165,72,0.28)] transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-[0_12px_30px_rgba(124,123,255,0.32)] transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {playing ? (
               <Pause aria-hidden="true" className="size-5" />

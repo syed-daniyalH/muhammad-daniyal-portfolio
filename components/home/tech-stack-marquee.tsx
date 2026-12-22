@@ -89,7 +89,7 @@ const DELIVERY_NOTES = [
 function ScopeBadge({ name }: { name: string }): React.JSX.Element {
   return (
     <span className="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full border border-border/70 bg-background/70 px-3.5 py-1.5 text-xs font-medium tracking-normal text-foreground/86 transition-colors hover:border-accent/50 hover:text-foreground">
-      <span className="size-1.5 rounded-full bg-accent shadow-[0_0_14px_rgba(227,165,72,0.42)]" />
+      <span className="size-1.5 rounded-full bg-accent shadow-[0_0_14px_rgba(124,123,255,0.5)]" />
       {name}
     </span>
   );

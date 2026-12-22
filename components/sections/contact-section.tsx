@@ -184,7 +184,7 @@ export function ContactSection(): React.JSX.Element {
 
           {/* Right Column: High-Precision Form Card */}
           <ScrollReveal delay={0.1}>
-            <div className="rounded-2xl border border-border-strong bg-surface/60 p-6 sm:p-8 lg:p-9 shadow-[6px_6px_0px_0px_rgba(227,165,72,0.22)] backdrop-blur-sm">
+            <div className="rounded-2xl border border-border-strong bg-surface/60 p-6 sm:p-8 lg:p-9 shadow-[6px_6px_0px_0px_rgba(124,123,255,0.28)] backdrop-blur-sm">
               {/* Instant Calendar Action Banner */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-border bg-panel p-3.5 text-xs mb-6">
                 <div className="flex items-center gap-2">

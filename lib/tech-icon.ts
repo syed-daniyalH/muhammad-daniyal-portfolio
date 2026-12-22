@@ -106,7 +106,7 @@ const RULES: readonly Rule[] = [
   // Using a deliberately generic, non-brand-colored icon rather than a wrong or misleading one. ---
   { test: /twilio|sms/i, visual: { kind: "lucide", icon: Radio, color: NEUTRAL } },
   { test: /retell/i, visual: { kind: "lucide", icon: Mic, color: "#10b981" } },
-  { test: /elevenlabs/i, visual: { kind: "lucide", icon: AudioLines, color: "#f59e0b" } },
+  { test: /elevenlabs/i, visual: { kind: "lucide", icon: AudioLines, color: "#a5a4ff" } },
   { test: /closebot/i, visual: { kind: "lucide", icon: MessageCircleMore, color: "#38bdf8" } },
   { test: /\bai\b|llm|gpt/i, visual: { kind: "lucide", icon: Sparkles, color: NEUTRAL } },
   { test: /gohighlevel|highlevel|\bghl\b/i, visual: { kind: "lucide", icon: MessageCircleMore, color: NEUTRAL } },

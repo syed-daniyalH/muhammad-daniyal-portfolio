@@ -105,7 +105,7 @@ export function FeaturedWork(): React.JSX.Element {
     >
       {/* Decorative gradient blobs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent blur-3xl" />
+        <div className="absolute -top-32 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-gradient-to-br from-indigo-500/15 via-violet-500/8 to-transparent blur-3xl" />
         <div className="absolute -right-40 top-80 h-[400px] w-[400px] rounded-full bg-gradient-to-bl from-blue-500/8 via-violet-500/5 to-transparent blur-3xl" />
       </div>
 
@@ -127,7 +127,7 @@ export function FeaturedWork(): React.JSX.Element {
               className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[3.75rem] lg:text-[4.5rem]"
             >
               <TextSplitReveal>Systems that</TextSplitReveal>{" "}
-              <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-indigo-300 via-violet-400 to-indigo-500 bg-clip-text text-transparent">
                 <TextSplitReveal delay={0.3}>actually ship</TextSplitReveal>
               </span>
             </h1>

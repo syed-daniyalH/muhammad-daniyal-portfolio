@@ -77,7 +77,7 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
               aria-label="Monthly Inbound Leads"
               value={leads}
               onChange={(e) => setLeads(Number(e.target.value))}
-              className="w-full accent-amber-500 cursor-pointer"
+              className="w-full accent-indigo-400 cursor-pointer"
             />
             <div className="flex justify-between text-[11px] font-mono text-muted-subtle">
               <span>50 leads</span>
@@ -102,7 +102,7 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
               aria-label="Manual Time Spent Per Lead"
               value={minutesPerLead}
               onChange={(e) => setMinutesPerLead(Number(e.target.value))}
-              className="w-full accent-amber-500 cursor-pointer"
+              className="w-full accent-indigo-400 cursor-pointer"
             />
             <div className="flex justify-between text-[11px] font-mono text-muted-subtle">
               <span>5 mins</span>
@@ -127,7 +127,7 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
               aria-label="Blended Operations Hourly Rate"
               value={hourlyRate}
               onChange={(e) => setHourlyRate(Number(e.target.value))}
-              className="w-full accent-amber-500 cursor-pointer"
+              className="w-full accent-indigo-400 cursor-pointer"
             />
             <div className="flex justify-between text-[11px] font-mono text-muted-subtle">
               <span>$20/hr (entry ops)</span>
@@ -178,7 +178,7 @@ export function RoiCalculator({ onBookAudit, className = "" }: RoiCalculatorProp
             <button
               type="button"
               onClick={handleAuditClick}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3.5 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-strong shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3.5 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-strong shadow-[0_0_24px_rgba(124,123,255,0.3)] transition-all cursor-pointer"
             >
               Reclaim These Hours With Daniyal <ArrowRight className="size-4" />
             </button>
