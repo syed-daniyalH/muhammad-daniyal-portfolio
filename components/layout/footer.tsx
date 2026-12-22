@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 
-import { BRAND_NAME, PROFESSIONAL_TITLE, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
+import { BRAND_NAME, CONTACT_EMAIL, CONTACT_MAILTO, PROFESSIONAL_TITLE, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export function Footer(): React.JSX.Element {
@@ -83,7 +83,7 @@ export function Footer(): React.JSX.Element {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <a
-                  href="mailto:daniyalhaider784@gmail.com"
+                  href={CONTACT_MAILTO}
                   className="inline-flex items-center gap-1.5 text-muted hover:text-foreground transition-colors"
                 >
                   <Mail aria-hidden="true" className="size-3.5 text-accent" />

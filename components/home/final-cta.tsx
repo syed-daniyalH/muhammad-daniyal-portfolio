@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Calendar, Mail, Radar, ShieldCheck, Zap } from "lucide-react";
 
+import { AUDIT_MAILTO } from "@/lib/branding";
 import { MagneticButton } from "@/components/motion/magnetic-button";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { BookingModal } from "@/components/ui/booking-modal";
@@ -73,7 +74,7 @@ export function FinalCta(): React.JSX.Element {
 
             <MagneticButton strength={0.2}>
               <a
-                href="mailto:daniyalhaider784@gmail.com?subject=Pipeline%20audit%20request"
+                href={AUDIT_MAILTO}
                 className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-border-strong bg-surface/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <Mail className="size-4" />

@@ -13,14 +13,21 @@ import {
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { TextSplitReveal } from "@/components/motion/text-split-reveal";
 import { MagneticButton } from "@/components/motion/magnetic-button";
-import { BRAND_NAME, RESUME_FILE_NAME, RESUME_PATH } from "@/lib/branding";
+import {
+  BOOKING_CAL_URL,
+  BRAND_NAME,
+  CONTACT_EMAIL,
+  CONTACT_MAILTO,
+  RESUME_FILE_NAME,
+  RESUME_PATH,
+} from "@/lib/branding";
 
 const DIRECT_LINKS = [
   {
     label: "EMAIL",
     placeholder: "Reveal email address",
-    value: "daniyalhaider784@gmail.com",
-    href: "mailto:daniyalhaider784@gmail.com",
+    value: CONTACT_EMAIL,
+    href: CONTACT_MAILTO,
     icon: Mail,
     external: false,
   },
@@ -44,7 +51,7 @@ const DIRECT_LINKS = [
     label: "CALENDAR",
     placeholder: "Book 15-Min Discovery Call",
     value: "Book 15-Min Discovery Call",
-    href: "https://cal.com/syed-daniyal/15min",
+    href: BOOKING_CAL_URL,
     icon: Calendar,
     external: true,
   },
@@ -87,7 +94,7 @@ export function ContactSection(): React.JSX.Element {
 
     setTimeout(() => {
       setStatus("submitted");
-      window.location.href = `mailto:daniyalhaider784@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `${CONTACT_MAILTO}?subject=${subject}&body=${body}`;
     }, 600);
   };
 
@@ -192,7 +199,7 @@ export function ContactSection(): React.JSX.Element {
                   <span className="text-foreground font-medium">Need an immediate 15-minute call?</span>
                 </div>
                 <a
-                  href="https://cal.com/syed-daniyal/15min"
+                  href={BOOKING_CAL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-accent hover:underline"
@@ -211,8 +218,8 @@ export function ContactSection(): React.JSX.Element {
                   </h3>
                   <p className="text-sm leading-relaxed text-muted max-w-md mx-auto">
                     Your email client is opening with your formatted details. You can also directly reach out at{" "}
-                    <a href="mailto:daniyalhaider784@gmail.com" className="text-accent underline underline-offset-4">
-                      daniyalhaider784@gmail.com
+                    <a href={CONTACT_MAILTO} className="text-accent underline underline-offset-4">
+                      {CONTACT_EMAIL}
                     </a>.
                   </p>
                   <button

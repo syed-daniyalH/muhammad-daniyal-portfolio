@@ -11,3 +11,9 @@ export const BRAND_DESCRIPTION =
 export const BRAND_IMAGE_ALT = BRAND_FULL_TITLE;
 export const RESUME_PATH = "/resume.pdf";
 export const RESUME_FILE_NAME = "Muhammad-Daniyal-Resume.pdf";
+
+/* Contact endpoints - single source of truth for every CTA on the site. */
+export const CONTACT_EMAIL = "daniyalhaider784@gmail.com";
+export const BOOKING_CAL_URL = "https://cal.com/syed-daniyal/15min";
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
+export const AUDIT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Pipeline%20audit%20request`;
