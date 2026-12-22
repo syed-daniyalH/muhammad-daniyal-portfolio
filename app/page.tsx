@@ -1,4 +1,6 @@
 import React from "react";
+import { ExperienceTeaser } from "@/components/home/experience-teaser";
+import { FinalCta } from "@/components/home/final-cta";
 import { HeroSection } from "@/components/home/hero-section";
 import { InsightsTeaser } from "@/components/home/insights-teaser";
 import { ProcessSection } from "@/components/home/process-section";
@@ -19,17 +21,23 @@ export default function HomePage(): React.JSX.Element {
       {/* 3. Verified Client & Operator Social Proof */}
       <TestimonialsSection />
 
-      {/* 4. Featured Systems (Voice AI #1 + Business Metrics) */}
+      {/* 4. Condensed Career Track — credibility spine before project work */}
+      <ExperienceTeaser />
+
+      {/* 5. Featured Systems (Voice AI #1 + Business Metrics) */}
       <WorkTeaser />
 
-      {/* 5. Defensible Multi-Variable ROI & Hours Reclaimed Calculator */}
+      {/* 6. Defensible Multi-Variable ROI & Hours Reclaimed Calculator */}
       <RoiSection />
 
-      {/* 6. Rigorous 5-Step Delivery Engineering Method */}
+      {/* 7. Rigorous 5-Step Delivery Engineering Method */}
       <ProcessSection />
 
-      {/* 7. Technical Insights & Architecture Articles */}
+      {/* 8. Technical Insights & Architecture Articles */}
       <InsightsTeaser />
+
+      {/* 9. Closing conversion block — book audit or email direct */}
+      <FinalCta />
     </main>
   );
 }

@@ -11,7 +11,7 @@ import { BulletList, Spread } from "@/components/project/project-spread";
 import { ProjectTableOfContents } from "@/components/project/project-toc";
 import { TechStackGrid } from "@/components/project/tech-stack-grid";
 import { WorkflowTimeline } from "@/components/project/workflow-timeline";
-import { BRAND_NAME } from "@/lib/branding";
+import { BRAND_NAME, CONTACT_MAILTO } from "@/lib/branding";
 import type { PortfolioProject } from "@/types/portfolio";
 
 export function ProjectPage({
@@ -206,7 +206,7 @@ export function ProjectPage({
               clearer state, stronger validation, and accountable automation.
             </p>
             <a
-              href="mailto:daniyalhaider784@gmail.com"
+              href={CONTACT_MAILTO}
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 py-3 text-xs font-semibold text-accent-foreground transition-all hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Mail aria-hidden="true" className="size-4" />

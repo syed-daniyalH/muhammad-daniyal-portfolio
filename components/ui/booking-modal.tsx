@@ -4,6 +4,8 @@ import React, { useEffect } from "react";
 import { X, Calendar, ShieldCheck, Clock, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import { BOOKING_CAL_URL } from "@/lib/branding";
+
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -77,7 +79,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps): React.JSX.
             </span>
           </div>
           <a
-            href="https://cal.com/syed-daniyal/15min"
+            href={BOOKING_CAL_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline font-bold"
@@ -89,7 +91,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps): React.JSX.
         {/* Live Cal.com Scheduler Embed */}
         <div className="mt-4 flex-1 min-h-[380px] sm:min-h-[460px] w-full rounded-xl border border-border bg-zinc-950 overflow-hidden relative">
           <iframe
-            src="https://cal.com/syed-daniyal/15min"
+            src={BOOKING_CAL_URL}
             className="h-full w-full border-0"
             title="Book an Architecture Audit with Muhammad Daniyal"
             loading="lazy"

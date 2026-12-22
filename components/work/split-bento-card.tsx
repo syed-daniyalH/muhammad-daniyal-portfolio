@@ -22,7 +22,7 @@ export function SplitBentoCard({
   return (
     <Link
       href={project.route}
-      className="group relative block overflow-hidden rounded-2xl border border-border bg-panel p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-300/60 hover:shadow-[0_8px_40px_-12px_rgba(245,158,11,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:rounded-3xl sm:p-8"
+      className="group relative block overflow-hidden rounded-2xl border border-border bg-panel p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_8px_40px_-12px_rgba(124,123,255,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:rounded-3xl sm:p-8"
     >
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10">
         {/* Left Content Column */}
@@ -47,7 +47,7 @@ export function SplitBentoCard({
               <span>{project.title}</span>
               <ArrowUpRight
                 aria-hidden="true"
-                className="size-5 shrink-0 translate-y-1 text-muted-subtle opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-amber-500 group-hover:opacity-100"
+                className="size-5 shrink-0 translate-y-1 text-muted-subtle opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-accent-soft group-hover:opacity-100"
               />
             </h3>
 
@@ -85,7 +85,7 @@ export function SplitBentoCard({
           <div className="flex h-8 items-center justify-between border-b border-border bg-surface px-3.5">
             <div className="flex items-center gap-1.5">
               <div className="size-2.5 rounded-full bg-red-400/70" />
-              <div className="size-2.5 rounded-full bg-amber-400/70" />
+              <div className="size-2.5 rounded-full bg-accent-soft/80" />
               <div className="size-2.5 rounded-full bg-emerald-400/70" />
               <span className="ml-2 font-mono text-[10px] text-muted-subtle">
                 {project.slug}_pipeline.json
@@ -112,7 +112,7 @@ export function SplitBentoCard({
               </>
             ) : (
               <div className="space-y-2 p-6 text-center">
-                <Terminal className="mx-auto size-8 text-amber-500 opacity-80" />
+                <Terminal className="mx-auto size-8 text-accent-soft opacity-80" />
                 <p className="font-mono text-xs font-medium text-muted">
                   {project.shortTitle}
                 </p>

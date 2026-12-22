@@ -80,11 +80,17 @@ export function Navbar(): React.JSX.Element {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`text-sm font-medium transition-colors hover:text-foreground ${
+                  className={`group relative py-1 text-sm font-medium transition-colors hover:text-foreground ${
                     isActive ? "text-foreground font-semibold" : "text-foreground/70"
                   }`}
                 >
                   {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 right-0 -bottom-0.5 h-px origin-left bg-gradient-to-r from-transparent via-accent to-transparent transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
                 </Link>
               );
             })}
@@ -95,7 +101,7 @@ export function Navbar(): React.JSX.Element {
             <button
               type="button"
               onClick={() => setBookingModalOpen(true)}
-              className="group inline-flex items-center gap-1.5 rounded-full bg-accent px-4.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all hover:bg-accent-strong shadow-[0_0_16px_rgba(245,158,11,0.22)] active:scale-95 cursor-pointer"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-accent px-4.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all hover:bg-accent-strong shadow-[0_0_20px_rgba(124,123,255,0.3)] active:scale-95 cursor-pointer"
             >
               Book an audit
               <ArrowUpRight
@@ -166,7 +172,7 @@ export function Navbar(): React.JSX.Element {
                       setMobileMenuOpen(false);
                       setBookingModalOpen(true);
                     }}
-                    className="inline-flex items-center justify-center w-full gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] rounded-full bg-accent text-accent-foreground transition-transform active:scale-95 shadow-[0_0_16px_rgba(245,158,11,0.25)] cursor-pointer"
+                    className="inline-flex items-center justify-center w-full gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] rounded-full bg-accent text-accent-foreground transition-transform active:scale-95 shadow-[0_0_20px_rgba(124,123,255,0.32)] cursor-pointer"
                   >
                     Book an audit
                     <ArrowUpRight aria-hidden="true" className="size-4" />

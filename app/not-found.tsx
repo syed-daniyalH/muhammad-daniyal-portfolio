@@ -22,7 +22,7 @@ export default function NotFound(): React.JSX.Element {
         <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/case-studies"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-soft shadow-[0_0_16px_rgba(245,158,11,0.2)] transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-accent-foreground hover:bg-accent-soft shadow-[0_0_20px_rgba(124,123,255,0.28)] transition-colors"
           >
             <ArrowLeft className="size-4" /> Return to Work
           </Link>

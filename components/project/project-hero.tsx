@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { TechBadge } from "@/components/icons/tech-badge";
+import { CONTACT_MAILTO } from "@/lib/branding";
 import type { PortfolioProject } from "@/types/portfolio";
 
 export function ProjectHero({
@@ -84,7 +85,7 @@ export function ProjectHero({
                 </a>
               )}
               <a
-                href="mailto:daniyalhaider784@gmail.com"
+                href={CONTACT_MAILTO}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Discuss a similar system

@@ -87,7 +87,7 @@ export function ProcessSection({
             {/* Animated glowing accent line */}
             <motion.div
               aria-hidden="true"
-              className="absolute left-[2.2rem] top-[1.75rem] h-px origin-left bg-accent shadow-[0_0_20px_rgba(227,165,72,0.45)]"
+              className="absolute left-[2.2rem] top-[1.75rem] h-px origin-left bg-accent shadow-[0_0_20px_rgba(124,123,255,0.5)]"
               initial={reducedMotion ? false : { scaleX: 0 }}
               whileInView={reducedMotion ? undefined : { scaleX: 1 }}
               viewport={{ once: true, margin: "-10% 0px" }}
