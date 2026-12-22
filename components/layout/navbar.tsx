@@ -80,11 +80,17 @@ export function Navbar(): React.JSX.Element {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`text-sm font-medium transition-colors hover:text-foreground ${
+                  className={`group relative py-1 text-sm font-medium transition-colors hover:text-foreground ${
                     isActive ? "text-foreground font-semibold" : "text-foreground/70"
                   }`}
                 >
                   {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 right-0 -bottom-0.5 h-px origin-left bg-gradient-to-r from-transparent via-accent to-transparent transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                  />
                 </Link>
               );
             })}

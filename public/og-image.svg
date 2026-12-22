@@ -1,33 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Muhammad Daniyal Automation Engineer &amp; GoHighLevel Specialist">
   <defs>
     <linearGradient id="title" x1="120" y1="150" x2="910" y2="520" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F2C983"/>
-      <stop offset=".55" stop-color="#E3A548"/>
-      <stop offset="1" stop-color="#C98A2E"/>
+      <stop stop-color="#C7C6FF"/>
+      <stop offset=".55" stop-color="#7C7BFF"/>
+      <stop offset="1" stop-color="#5E5CED"/>
     </linearGradient>
-    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientTransform="translate(240 160) rotate(34) scale(390 330)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#E3A548" stop-opacity=".2"/>
-      <stop offset="1" stop-color="#E3A548" stop-opacity="0"/>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientTransform="translate(240 160) rotate(34) scale(520 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C7BFF" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#7C7BFF" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientTransform="translate(1020 170) rotate(140) scale(360 300)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7C93AD" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#7C93AD" stop-opacity="0"/>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientTransform="translate(1050 180) rotate(140) scale(440 360)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A5A4FF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#A5A4FF" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C7C6FF"/>
+      <stop offset="1" stop-color="#5E5CED"/>
+    </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#0A0A0C"/>
+  <rect width="1200" height="630" fill="#08080B"/>
   <rect width="1200" height="630" fill="url(#glow1)"/>
   <rect width="1200" height="630" fill="url(#glow2)"/>
-  <g opacity=".08" stroke="#F5F5F3">
+  <g opacity=".06" stroke="#F5F5F7">
     <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200M0 480h1200M0 560h1200"/>
     <path d="M80 0v630M160 0v630M240 0v630M320 0v630M400 0v630M480 0v630M560 0v630M640 0v630M720 0v630M800 0v630M880 0v630M960 0v630M1040 0v630M1120 0v630"/>
   </g>
-  <rect x="80" y="76" width="270" height="42" rx="21" fill="#34D399" fill-opacity=".08" stroke="#34D399" stroke-opacity=".28"/>
-  <circle cx="106" cy="97" r="6" fill="#34D399"/>
-  <text x="124" y="103" fill="#6EE7B7" font-family="Arial, sans-serif" font-size="15" font-weight="700">PRODUCTION SYSTEMS</text>
-  <text x="80" y="220" fill="#F5F5F3" font-family="Arial, sans-serif" font-size="36" font-weight="700">MUHAMMAD DANIYAL</text>
-  <text x="80" y="318" fill="url(#title)" font-family="Arial, sans-serif" font-size="66" font-weight="800">AUTOMATION ENGINEER &amp;</text>
-  <text x="80" y="394" fill="url(#title)" font-family="Arial, sans-serif" font-size="66" font-weight="800">GOHIGHLEVEL SPECIALIST</text>
-  <text x="84" y="465" fill="#A3A3AA" font-family="Arial, sans-serif" font-size="23">FastAPI &#183; Next.js &#183; Voice AI &#183; n8n &#183; Make.com &#183; PostgreSQL</text>
-  <rect x="80" y="520" width="1040" height="1" fill="#2A2A30"/>
-  <text x="80" y="564" fill="#E3A548" font-family="monospace" font-size="17">SECURE EVENT-DRIVEN SYSTEMS</text>
+  <g transform="translate(80 76)">
+    <rect width="48" height="48" rx="12" fill="#0F0F14" stroke="#262633"/>
+    <path d="M14 14h11c7 0 12.5 4.7 12.5 10.5S32 35 25 35H14V14Zm7.5 6v9h3.75c3.5 0 6-1.8 6-4.5s-2.5-4.5-6-4.5H21.5Z" fill="url(#mark)"/>
+  </g>
+  <rect x="152" y="80" width="270" height="40" rx="20" fill="#10B981" fill-opacity=".08" stroke="#10B981" stroke-opacity=".32"/>
+  <circle cx="176" cy="100" r="5" fill="#10B981"/>
+  <text x="192" y="106" fill="#6EE7B7" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1">PRODUCTION SYSTEMS</text>
+  <text x="80" y="220" fill="#F5F5F7" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.5">MUHAMMAD DANIYAL</text>
+  <text x="80" y="318" fill="url(#title)" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="-2">AUTOMATION ENGINEER &amp;</text>
+  <text x="80" y="394" fill="url(#title)" font-family="Inter, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="-2">GOHIGHLEVEL SPECIALIST</text>
+  <text x="84" y="465" fill="#A1A1B0" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="0.2">FastAPI &#183; Next.js &#183; Voice AI &#183; n8n &#183; Make.com &#183; PostgreSQL</text>
+  <g transform="translate(80 520)">
+    <rect width="420" height="60" rx="14" fill="#0F0F14" stroke="#262633"/>
+    <text x="22" y="26" fill="#6B6B7D" font-family="ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.8">VERIFIED PRODUCTION PROOF</text>
+    <text x="22" y="48" fill="#7C7BFF" font-family="ui-monospace, monospace" font-size="16" font-weight="800">50+ releases · 100% test pass · 0 dropped data</text>
+  </g>
+  <text x="1120" y="580" fill="#6B6B7D" font-family="ui-monospace, monospace" font-size="13" text-anchor="end" letter-spacing="1.5">daniyalhaider.dev</text>
 </svg>
