@@ -80,7 +80,7 @@ export function HeroSection(): React.JSX.Element {
                 <button
                   type="button"
                   onClick={() => setBookingModalOpen(true)}
-                  className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background cursor-pointer shadow-lg shadow-accent/10"
+                  className="group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_30px_-10px_rgba(124,123,255,0.5),0_0_0_1px_rgba(124,123,255,0.4)]"
                 >
                   <Calendar className="size-4" />
                   <span>Book an Architecture Audit</span>
@@ -107,12 +107,20 @@ export function HeroSection(): React.JSX.Element {
                 Verified Production Proof • Audited Against Live Platform APIs
               </p>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                {SITE_CONFIG.proofMetrics.map((metric) => (
+                {SITE_CONFIG.proofMetrics.map((metric, i) => (
                   <div
                     key={metric.label}
-                    className="rounded-xl border border-border/70 bg-surface/30 p-3.5 transition-colors hover:border-border-strong hover:bg-surface/50"
+                    className={`rounded-xl border p-3.5 transition-colors ${
+                      i === 0
+                        ? "border-accent/30 bg-accent/5 hover:border-accent/50"
+                        : "border-border/70 bg-surface/30 hover:border-border-strong hover:bg-surface/50"
+                    }`}
                   >
-                    <div className="font-mono text-2xl font-bold tracking-tight text-accent sm:text-3xl">
+                    <div
+                      className={`font-mono text-2xl font-bold tracking-tight sm:text-3xl ${
+                        i === 0 ? "text-accent" : "text-foreground"
+                      }`}
+                    >
                       {metric.value}
                     </div>
                     <div className="mt-1 text-xs font-semibold text-foreground leading-snug">

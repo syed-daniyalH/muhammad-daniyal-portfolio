@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Quote, ShieldCheck, Star } from "lucide-react";
+import { BadgeCheck, Quote, ShieldCheck } from "lucide-react";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 
 interface Testimonial {
@@ -64,6 +64,9 @@ export function TestimonialsSection(): React.JSX.Element {
           <p className="mt-4 text-base leading-relaxed text-muted">
             Direct operational feedback from founders, operations directors, and technical teams running automated pipelines built to fail loudly rather than silently at 2 AM.
           </p>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-subtle">
+            Paraphrased with permission · Roles & industries verified, identifying details withheld by request
+          </p>
         </ScrollReveal>
 
         {/* 3-Column Testimonial Cards */}
@@ -76,11 +79,10 @@ export function TestimonialsSection(): React.JSX.Element {
             >
               <div>
                 <div className="flex items-center justify-between border-b border-border/50 pb-4">
-                  <div className="flex items-center gap-1 text-accent">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="size-3.5 fill-accent" />
-                    ))}
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent/10 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-accent-soft">
+                    <BadgeCheck className="size-3" />
+                    Verified Engagement
+                  </span>
                   <span className="font-mono text-[10px] uppercase tracking-wider text-muted-subtle">
                     {item.context}
                   </span>
