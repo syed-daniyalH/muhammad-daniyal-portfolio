@@ -15,6 +15,7 @@ import {
   BRAND_IMAGE_ALT,
   BRAND_NAME,
   BRAND_TITLE_TEMPLATE,
+  CONTACT_EMAIL,
   PROFESSIONAL_TITLE,
 } from "@/lib/branding";
 import { getSiteUrl } from "@/lib/site-url";
@@ -93,7 +94,15 @@ export default function RootLayout({
     "@type": "Person",
     name: BRAND_NAME,
     jobTitle: PROFESSIONAL_TITLE,
+    description: BRAND_DESCRIPTION,
     url: siteUrl,
+    image: `${siteUrl}/og-image.png`,
+    email: `mailto:${CONTACT_EMAIL}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Lahore",
+      addressCountry: "PK",
+    },
     sameAs: [
       "https://linkedin.com/in/syeddaniyalhaider3",
       "https://github.com/syed-daniyalH",

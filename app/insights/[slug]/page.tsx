@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { INSIGHTS_ARTICLES, getInsightBySlug } from "@/content/insights";
 import { BRAND_NAME } from "@/lib/branding";
+import { getSiteUrl } from "@/lib/site-url";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,11 +24,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Insight Not Found" };
   }
 
+  const canonicalPath = `/insights/${slug}`;
+
   return {
-    title: `${article.title} | ${BRAND_NAME}`,
+    title: article.title,
     description: article.summary,
     alternates: {
-      canonical: `/insights/${slug}`,
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${article.title} | ${BRAND_NAME}`,
+      description: article.summary,
+      url: canonicalPath,
+      type: "article",
+      authors: [BRAND_NAME],
+      section: article.category,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${article.title} | ${BRAND_NAME}`,
+      description: article.summary,
     },
   };
 }
@@ -40,8 +56,39 @@ export default async function InsightDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const siteUrl = getSiteUrl();
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: article.title,
+    description: article.summary,
+    author: {
+      "@type": "Person",
+      name: BRAND_NAME,
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Person",
+      name: BRAND_NAME,
+      url: siteUrl,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${siteUrl}/insights/${slug}`,
+    },
+    image: `${siteUrl}/og-image.png`,
+    articleSection: article.category,
+    keywords: article.category,
+  };
+
   return (
     <main id="main-content" className="min-h-screen bg-background pt-28 pb-20 text-foreground sm:pt-36">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         
         {/* Back Link */}
