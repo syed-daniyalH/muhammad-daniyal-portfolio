@@ -12,19 +12,16 @@ import { MagneticButton } from "@/components/motion/magnetic-button";
 
 const HERO_FACTS = [
   {
-    label: "Core Specialization",
-    value:
-      "GoHighLevel pipelines, 24/7 AI voice intake (Retell / Synthflow), and API integrations.",
+    label: "Focus",
+    value: "GoHighLevel · Voice AI · Webhooks",
   },
   {
-    label: "Core Stack",
-    value:
-      "GoHighLevel, n8n, Make.com, Python, FastAPI, PostgreSQL, and RESTful webhooks.",
+    label: "Stack",
+    value: "GHL · n8n · Python · FastAPI · PostgreSQL",
   },
   {
-    label: "Engineering Standard",
-    value:
-      "Cryptographic HMAC signatures, idempotency deduplication, and 15-point live API audits.",
+    label: "Standard",
+    value: "HMAC-signed · Idempotent · Retried",
   },
 ] as const;
 
@@ -36,9 +33,9 @@ export function HeroSection(): React.JSX.Element {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative isolate scroll-mt-24 overflow-hidden border-b border-border/50 bg-background pt-32 sm:pt-36 lg:pt-40"
+      className="relative isolate scroll-mt-24 overflow-hidden border-b border-border/50 bg-background pt-36 sm:pt-44 lg:pt-52"
     >
-      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8 lg:pb-28">
+      <div className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 sm:pb-32 lg:px-8 lg:pb-40">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -61,16 +58,16 @@ export function HeroSection(): React.JSX.Element {
             {/* Main Outcome-Led H1 */}
             <h1
               id="hero-title"
-              className="mt-6 text-[clamp(2.35rem,5.2vw,4.15rem)] font-bold leading-[1.06] tracking-[-0.03em] text-foreground"
+              className="mt-8 text-[clamp(2.5rem,5.6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-foreground"
             >
               <TextSplitReveal delay={0.2}>
-                GoHighLevel, Voice Agent & Webhook Infrastructure That Never Drops a Lead.
+                Pipelines that never drop a lead.
               </TextSplitReveal>
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.08rem]">
-              I design and implement custom CRM pipelines, 24/7 AI voice intake, and resilient webhook orchestration for high-volume service businesses — with cryptographic validation, idempotency, and retries built in from day one.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              GoHighLevel, voice intake, and webhook infrastructure — engineered for teams that can&rsquo;t afford dropped data.
             </p>
 
             {/* Primary Action Buttons */}
